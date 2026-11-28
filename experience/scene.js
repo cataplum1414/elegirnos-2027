@@ -1,6 +1,6 @@
 import { mountMotion } from "./scene-motion.js?v=20261128-3";
 import { mountLife } from "./scene-life.js?v=20261128-2";
-import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261128-2";
+import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261128-3";
 import { mountEnvelope } from "./envelope.js";
 
 const asset = file => new URL(file, import.meta.url).href;
@@ -69,6 +69,13 @@ const stage = `
     <div class="chase__gate-light"></div>
     <img class="chase__cut-in chase__cut-in--key" src="${art.keyClose}" alt="" fetchpriority="low">
     <img class="chase__cut-in chase__cut-in--orne" src="${art.orneClose}" alt="" fetchpriority="low">
+    <div class="chase__princess-action" aria-hidden="true">
+      <i class="chase__princess-curtain chase__princess-curtain--left"></i>
+      <i class="chase__princess-curtain chase__princess-curtain--right"></i>
+      <i class="chase__princess-aura"></i>
+      <i class="chase__princess-path"><b></b></i>
+      <i class="chase__princess-screen"></i>
+    </div>
     <div class="chase__stardust"><i></i><i></i><i></i><i></i><i></i></div>
     <img class="chase__cut-in chase__cut-in--proposal" src="${art.proposal}" alt="" fetchpriority="low">
     <div class="chase__flock"></div>
@@ -81,7 +88,7 @@ export const mount = ({ audio, deck }) => {
   const root = document.documentElement;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = asset("scene.css?v=20261128-5");
+  style.href = asset("scene.css?v=20261128-6");
 
   const dialog = document.createElement("dialog");
   dialog.className = "chase";

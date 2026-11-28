@@ -33,7 +33,7 @@ const scenes = [
   { start: afterKey(18.56), name: "path", caption: "", description: "La estrella enciende al guardián y abre la sala. Ornella le ofrece la mano a Jeisson." },
   { start: ceremony.meet, name: "gate", caption: "Ornella · Este final lo vemos juntos.", description: "La Marcha Imperial da paso a la música de cuento. Ornella y Jeisson cruzan las puertas doradas y salen unos pájaros." },
   { start: ceremony.lookOut, name: "castle", caption: "", description: "Las puertas se abren a un castillo de cuento con torres de piedra y ventanas iluminadas." },
-  { start: ceremony.portrait, name: "princess", caption: "", description: "Ornella se vuelve hacia Jeisson con su vestido rosado de princesa." },
+  { start: ceremony.portrait, name: "princess", caption: "Ornella · Ahora quiero mostrarte mi mundo.", description: "Ornella abre el telón del cine convertido en castillo; una estela dorada une sus manos con la pantalla y lo invita a entrar en su mundo de cuento." },
   { start: ceremony.proposal, name: "proposal", caption: "Jeisson · ¿Te quieres casar conmigo?", description: "En el castillo, Jeisson se arrodilla con su traje de príncipe y le ofrece el anillo de rubí a Ornella, vestida de rosa." },
   { start: ceremony.ringIn, name: "ruby", caption: "", description: "El rubí brilla en la caja que Jeisson llevaba escondida." },
   { start: ceremony.reply, name: "reply", caption: "Ornella · Sí. Y la próxima vez, vamos juntos.", description: "Ornella acepta. Los dos sonríen y sostienen una invitación de papel marfil." },
@@ -75,7 +75,7 @@ export const drawStory = (screen, elapsed, reducedMotion) => {
   const values = {
     "--key-portrait": keyPlanPortrait,
     "--key-portrait-time": unit((time - keyPlan) / 3.4),
-    "--proposal-plate": fade(elapsed, ceremony.court - 0.20, 0.64),
+    "--proposal-plate": fade(elapsed, ceremony.proposal - 0.20, 0.64),
     "--premiere-opacity": 1 - fade(elapsed, consoleCue - 0.25, 0.50),
     "--premiere-time": unit(elapsed / consoleCue),
     "--letter-opacity": fade(elapsed, ceremony.reply - 0.18, 0.56),
