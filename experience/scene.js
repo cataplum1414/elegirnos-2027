@@ -167,19 +167,32 @@ export const mount = ({ audio, deck }) => {
     theme.pause();
     theme.volume = 1;
   };
-  // Baja la partitura de apertura mientras sube el tema del sobre.
-  const crossfade = (milliseconds, token) => new Promise(resolve => {
+  // Transición limpia: primero la partitura de apertura se apaga hasta el silencio,
+  // y solo entonces entra el tema del sobre con un fundido. Nunca suenan a la vez.
+  let fadeToken = 0;
+  let scoreFading = false;
+  const ramp = (from, to, milliseconds, apply, alive) => new Promise(resolve => {
     const began = performance.now();
     const step = now => {
-      if (token !== themeToken) { resolve(false); return; }
+      if (!alive()) { resolve(false); return; }
       const progress = Math.min(1, (now - began) / milliseconds);
-      theme.volume = progress * progress * (3 - 2 * progress);
-      audio.volume = 1 - theme.volume;
+      const eased = progress * progress * (3 - 2 * progress);
+      apply(from + (to - from) * eased);
       if (progress < 1) requestAnimationFrame(step);
       else resolve(true);
     };
     requestAnimationFrame(step);
   });
+  const fadeOutScore = () => {
+    scoreFading = true;
+    const token = ++fadeToken;
+    void ramp(audio.volume, 0, 2600, value => { audio.volume = value; }, () => token === fadeToken);
+  };
+  const restoreScore = () => {
+    fadeToken++;
+    scoreFading = false;
+    audio.volume = 1;
+  };
   const startTheme = async ({ blend = false } = {}) => {
     const token = ++themeToken;
     themeBusy = true;
@@ -193,7 +206,7 @@ export const mount = ({ audio, deck }) => {
         if (token !== themeToken) return;
       }
       theme.currentTime = themeStart;
-      theme.volume = blend ? 0 : 1;
+      theme.volume = 0;
       await theme.play();
       if (token !== themeToken) return;
       if (!blend && !holdingScore) {
@@ -202,12 +215,10 @@ export const mount = ({ audio, deck }) => {
       }
       crossfaded = true;
       document.dispatchEvent(new CustomEvent("elegirnos:external-audio", { detail: theme }));
-      if (blend) {
-        const done = await crossfade(3200, token);
-        if (!done) return;
-      }
       stopMusic();
-      audio.volume = 1;
+      restoreScore();
+      const done = await ramp(0, 1, 2800, value => { theme.volume = value; }, () => token === themeToken);
+      if (!done) return;
       themeBusy = false;
     } catch {
       // Si no puede sonar, sigue la música de apertura.
@@ -281,8 +292,9 @@ export const mount = ({ audio, deck }) => {
 
     draw(elapsed);
     describe();
-    if (!crossfaded && !themeBusy && musicWanted && heardMusic && elapsed >= ceremony.invitation - 0.4 && theme.paused) {
-      void startTheme({ blend: true });
+    if (musicWanted && heardMusic && !crossfaded) {
+      if (!scoreFading && elapsed >= ceremony.invitation) fadeOutScore();
+      if (!themeBusy && theme.paused && elapsed >= ceremony.dissolve - 0.6) void startTheme({ blend: true });
     }
     if (elapsed >= ceremony.dissolve) {
       if (before < ceremony.dissolve) envelope.present();
@@ -384,9 +396,9 @@ export const mount = ({ audio, deck }) => {
     if (!dialog.open || target === null) return;
     elapsed = target + (paused && target > 0 ? 0.48 : 0);
     lastTick = null;
-    if (crossfaded && elapsed < ceremony.invitation - 0.4) {
-      stopTheme();
-      audio.volume = 1;
+    if (elapsed < ceremony.invitation - 0.2) {
+      if (crossfaded || themeBusy) stopTheme();
+      if (scoreFading || audio.volume < 1) restoreScore();
     }
     dialog.style.removeProperty("--exit-opacity");
     draw(elapsed);
@@ -400,10 +412,10 @@ export const mount = ({ audio, deck }) => {
   sound.addEventListener("click", () => {
     musicWanted = !musicWanted;
     updateSound();
-    if (!musicWanted) { stopMusic(); stopTheme(); audio.volume = 1; }
+    if (!musicWanted) { stopMusic(); stopTheme(); restoreScore(); }
     else if (!paused) {
-      void startMusic();
-      if (elapsed >= ceremony.invitation - 0.4) void startTheme({ blend: true });
+      if (elapsed >= ceremony.dissolve - 0.6) void startTheme({ blend: true });
+      else { restoreScore(); void startMusic(); }
     }
   });
   pause.addEventListener("click", () => {

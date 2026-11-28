@@ -26,6 +26,13 @@
   --silver: #c4c2bb;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --serif: "Source Serif 4", Georgia, serif;
+  /* Escala tipográfica única: etiqueta, dato, texto, subtítulo, título y portada. */
+  --fs-label: 0.82rem;
+  --fs-meta: 0.95rem;
+  --fs-text: 1.06rem;
+  --fs-sub: clamp(1.25rem, 3.2vw, 1.55rem);
+  --fs-title: clamp(1.8rem, 5vw, 2.7rem);
+  --ls-caps: 0.1em;
   font: 400 1rem/1.55 var(--serif);
   color: var(--ink);
   background: var(--paper);
