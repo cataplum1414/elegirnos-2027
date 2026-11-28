@@ -30,8 +30,8 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css?v=20261128-14">
     <link rel="stylesheet" href="./singles.css?v=20261128-2">
-    <link rel="stylesheet" href="./back-cover.css?v=20261128-7">
-    <script type="module" id="invitation-entry" src="./src/main.js?v=20261128-12"></script>
+    <link rel="stylesheet" href="./back-cover.css?v=20261128-8">
+    <script type="module" id="invitation-entry" src="./src/main.js?v=20261128-13"></script>
     <noscript>
       <style>
         .cover__entry, .back-cover__nav a[href="#historia"] { display: none; }
@@ -193,54 +193,39 @@
               <h2 id="celebration-title" tabindex="-1">Los muchachos se les casan.</h2>
               <p class="back-cover__line">Coincidir fue el comienzo.<br>Elegirnos, nuestra decisión.</p>
             </header>
-            <div class="back-cover__singles">
-              <div class="single single--release" data-single data-src="./experience/seis-cuadras-mas-alla.m4a" data-duration="207" hidden>
-              <button type="button" class="single__play" data-single-play aria-pressed="false" aria-label="Reproducir Seis cuadras más allá">
-                <svg class="single__icon single__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
-                <svg class="single__icon single__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
-              </button>
-              <div class="single__meta">
-                <p class="single__kicker">Sencillo de lanzamiento</p>
-                <p class="single__title">Seis cuadras más allá</p>
+            <section class="release-player" data-release-player aria-label="Reproductor de sencillos">
+              <div class="release-player__mark" aria-hidden="true">J&amp;O</div>
+              <div class="release-player__now">
+                <p data-release-kicker>Sencillo 01 de 03</p>
+                <strong data-release-title>Seis cuadras más allá</strong>
               </div>
-              <span class="single__time" aria-hidden="true" data-single-time></span>
-              <input class="single__seek" type="range" min="0" max="1000" value="0" aria-label="Posición en Seis cuadras más allá" data-single-seek disabled>
-              <p class="single__status" role="status" data-single-status></p>
-            </div>
-              <div class="single single--release single--second" data-single data-src="./experience/que-reviente-el-amplificador.m4a" data-duration="302" hidden>
-              <button type="button" class="single__play" data-single-play aria-pressed="false" aria-label="Reproducir Que reviente el amplificador">
-                <svg class="single__icon single__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
-                <svg class="single__icon single__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
-              </button>
-              <div class="single__meta">
-                <p class="single__kicker">Segundo sencillo</p>
-                <p class="single__title">Que reviente el amplificador</p>
+              <div class="release-player__controls" role="group" aria-label="Controles de los sencillos">
+                <button type="button" data-release-previous aria-label="Sencillo anterior"><span aria-hidden="true">|◀</span></button>
+                <button type="button" class="release-player__play" data-release-play aria-label="Reproducir Seis cuadras más allá" aria-pressed="false">
+                  <svg class="release-player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
+                  <svg class="release-player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
+                </button>
+                <button type="button" data-release-next aria-label="Siguiente sencillo"><span aria-hidden="true">▶|</span></button>
+                <button type="button" data-release-mute aria-label="Silenciar sencillos" aria-pressed="false"><span aria-hidden="true">♪</span></button>
               </div>
-              <span class="single__time" aria-hidden="true" data-single-time></span>
-              <input class="single__seek" type="range" min="0" max="1000" value="0" aria-label="Posición en Que reviente el amplificador" data-single-seek disabled>
-              <p class="single__status" role="status" data-single-status></p>
-            </div>
-              <div class="single single--release single--third" data-single data-src="./experience/que-nos-alcance-la-vida.m4a" data-duration="332" hidden>
-              <button type="button" class="single__play" data-single-play aria-pressed="false" aria-label="Reproducir Que nos alcance la vida">
-                <svg class="single__icon single__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
-                <svg class="single__icon single__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
-              </button>
-              <div class="single__meta">
-                <p class="single__kicker">Tercer sencillo</p>
-                <p class="single__title">Que nos alcance la vida</p>
-              </div>
-              <span class="single__time" aria-hidden="true" data-single-time></span>
-              <input class="single__seek" type="range" min="0" max="1000" value="0" aria-label="Posición en Que nos alcance la vida" data-single-seek disabled>
-              <p class="single__status" role="status" data-single-status></p>
-            </div>
-            </div>
+              <span class="release-player__time" data-release-time>0:00 / 3:27</span>
+              <input class="release-player__seek" data-release-seek type="range" min="0" max="1000" value="0" aria-label="Posición en el sencillo" disabled>
+              <label class="release-player__selector"><span>Pista</span>
+                <select data-release-select aria-label="Elegir sencillo">
+                  <option value="0" data-src="./experience/seis-cuadras-mas-alla.m4a" data-duration="207">01 · Seis cuadras más allá</option>
+                  <option value="1" data-src="./experience/que-reviente-el-amplificador.m4a" data-duration="302">02 · Que reviente el amplificador</option>
+                  <option value="2" data-src="./experience/que-nos-alcance-la-vida.m4a" data-duration="332">03 · Que nos alcance la vida</option>
+                </select>
+              </label>
+              <p class="release-player__status" data-release-status role="status"></p>
+            </section>
             <div class="back-book" data-pages>
               <nav class="page-index" aria-labelledby="page-index-title">
                 <p class="page-index__label" id="page-index-title">Contraportada · 4 páginas</p>
                 <ol>
                   <li><a href="#fecha-y-lugar" data-page-link><span class="page-index__no">01</span><span>Fecha y lugar</span></a></li>
                   <li><a href="#asistencia" data-page-link><span class="page-index__no">02</span><span>Asistencia</span></a></li>
-                  <li><a href="#regalos" data-page-link><span class="page-index__no">03</span><span>Próximo capítulo</span></a></li>
+                  <li><a href="#regalos" data-page-link aria-label="Opción 03: Lo que está por venir"><span class="page-index__no">03</span><span>Lo que viene</span></a></li>
                   <li><a href="#club-de-fans" data-page-link><span class="page-index__no">04</span><span>Backstage</span></a></li>
                 </ol>
               </nav>
@@ -314,11 +299,16 @@
                   </div>
                 </article>
 
-                <article class="back-page" id="club-de-fans" data-page data-hashes="#club-de-fans" aria-labelledby="vip-title" hidden>
-                  <p class="back-page__kicker">Pase de backstage</p>
-                  <h3 id="vip-title" tabindex="-1">Club de Fans de nuestra banda</h3>
-                  <p class="back-page__lead">Si recibiste un código VIP, colócalo aquí para comprobar tu acceso como miembro del club.</p>
-                  <section class="vip-club" aria-label="Acceso al Club de Fans">
+                <article class="back-page back-page--vip" id="club-de-fans" data-page data-hashes="#club-de-fans" aria-labelledby="vip-title" hidden>
+                  <div class="vip-stage">
+                    <header class="vip-stage__header">
+                      <span>Acceso 04 · edición privada</span>
+                      <p>Jeisson &amp; Ornella presentan</p>
+                      <h3 id="vip-title" tabindex="-1">Backstage</h3>
+                      <p>Una zona reservada para quienes tienen un papel especial dentro de nuestra banda.</p>
+                    </header>
+                    <section class="vip-club" aria-label="Acceso al Club de Fans">
+                    <p class="vip-club__invitation">Tu invitación incluye una credencial única. Escríbela para descubrir tu pase, tu misión y los detalles exclusivos de esta gira.</p>
                     <form class="vip-club__form" id="vip-form" novalidate>
                       <label for="vip-code">Código VIP</label>
                       <div class="vip-club__entry">
@@ -338,8 +328,10 @@
                       </div>
                       <a class="vip-pass__open" href="./club-de-fans.html">Abrir la interfaz VIP</a>
                     </div>
-                    <p class="vip-club__notice">Acceso de prueba. La versión definitiva tendrá validación privada.</p>
-                  </section>
+                    <p class="vip-club__notice">Acceso de prueba · código OJ2027. La versión definitiva tendrá validación privada.</p>
+                    </section>
+                    <footer class="vip-stage__footer"><span>Club de Fans</span><span>Los muchachos se les casan · 2027</span></footer>
+                  </div>
                 </article>
 
                 <nav class="back-book__controls" aria-label="Pasar de página">

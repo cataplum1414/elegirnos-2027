@@ -55,6 +55,7 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
     }
     // Un solo sonido a la vez: el cancionero y la escena de apertura se silencian.
     albumAudio?.pause();
+    document.dispatchEvent(new CustomEvent("elegirnos:external-audio", { detail: player }));
     ui.status.textContent = "";
     try {
       await player.play();
@@ -103,6 +104,9 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
   });
   albumAudio?.addEventListener("playing", () => {
     if (!player.paused) player.pause();
+  });
+  document.addEventListener("elegirnos:external-audio", event => {
+    if (event.detail !== player && !player.paused) player.pause();
   });
 
   // Al romper el sello del sobre se revela la portada y empieza «Chapinero nos encontró».
