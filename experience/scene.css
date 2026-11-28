@@ -480,9 +480,14 @@ html:has(.chase[open]) { overflow: hidden; }
 
 .chase__birds i::before { transform-origin: right bottom; }
 .chase__birds i::after { rotate: y 180deg; transform-origin: left bottom; }
-.chase__birds i:nth-child(2) { top: 40%; --bird-size: clamp(1.35rem, 3.2vw, 2.6rem); --flight-delay: 1300ms; }
-.chase__birds i:nth-child(3) { top: 23%; --bird-size: clamp(1.12rem, 2.6vw, 2.25rem); --flight-delay: 1790ms; }
-[data-caught] .chase__birds i { animation: chase-flight 6.7s linear var(--flight-delay, 800ms) both; }
+.chase__birds i:nth-child(1) { --flight-delay: -1.1s; --flight-time: 7.4s; }
+.chase__birds i:nth-child(2) { top: 43%; --bird-size: clamp(1.35rem, 3.2vw, 2.6rem); --flight-delay: -4.3s; --flight-time: 8.2s; }
+.chase__birds i:nth-child(3) { top: 19%; --bird-size: clamp(1.12rem, 2.6vw, 2.25rem); --flight-delay: -6.2s; --flight-time: 9.1s; }
+.chase__birds i:nth-child(4) { top: 55%; --bird-size: clamp(1rem, 2.3vw, 2rem); --flight-delay: -2.7s; --flight-time: 10.4s; }
+.chase__birds i:nth-child(5) { top: 33%; --bird-size: clamp(1.5rem, 3.6vw, 3rem); --flight-delay: -7.9s; --flight-time: 11.2s; }
+.chase__birds i:nth-child(6) { top: 12%; --bird-size: clamp(0.9rem, 2vw, 1.7rem); --flight-delay: -3.8s; --flight-time: 8.8s; }
+.chase__birds i:nth-child(7) { top: 67%; --bird-size: clamp(1.2rem, 2.8vw, 2.35rem); --flight-delay: -9.4s; --flight-time: 12s; }
+[data-caught] .chase__birds i { animation: chase-flight var(--flight-time, 8s) linear var(--flight-delay, 0s) infinite; }
 [data-caught] .chase__birds i::before, [data-caught] .chase__birds i::after {
   animation: chase-wing 630ms ease-in-out infinite alternate;
 }

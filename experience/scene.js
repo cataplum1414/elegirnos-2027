@@ -10,7 +10,7 @@ const storyRate = 0.80;
 const art = {
   premiere: asset("intro-entradas-cine.webp"),
   corridor: asset("intro-corredor-nocturno.webp"),
-  castle: asset("intro-castillo-cuento.webp"),
+  castle: asset("intro-castillo-corte-v2.png"),
   ship: asset("intro-nave.webp"),
   guardian: asset("intro-guardian.webp"),
   gate: asset("intro-puerta.webp"),
@@ -20,7 +20,7 @@ const art = {
   keyClose: asset("intro-ornella-llave.webp"),
   jei: asset("jei-carrera-negro.webp"),
   orne: asset("orne-carrera-v2.webp"),
-  proposal: asset("intro-pedida-cuento.webp"),
+  proposal: asset("intro-pedida-aura-v2.png"),
   ring: asset("anillo-estuche-corazon.webp"),
   letter: asset("intro-sobre-cuento.webp")
 };
@@ -64,7 +64,7 @@ const stage = `
     <div class="chase__gate-light"></div>
     <img class="chase__cut-in chase__cut-in--key" src="${art.keyClose}" alt="" fetchpriority="low">
     <img class="chase__cut-in chase__cut-in--orne" src="${art.orneClose}" alt="" fetchpriority="low">
-    <div class="chase__birds"><i></i><i></i><i></i></div>
+    <div class="chase__birds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="chase__stardust"><i></i><i></i><i></i><i></i><i></i></div>
     <img class="chase__cut-in chase__cut-in--proposal" src="${art.proposal}" alt="" fetchpriority="low">
     <div class="chase__ring-cut"><img src="${art.ring}" alt="" fetchpriority="low"></div>
@@ -75,7 +75,7 @@ export const mount = ({ audio, deck }) => {
   const root = document.documentElement;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = asset("scene.css?v=20261128-2");
+  style.href = asset("scene.css?v=20261128-3");
 
   const dialog = document.createElement("dialog");
   dialog.className = "chase";

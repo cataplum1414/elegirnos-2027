@@ -20,7 +20,8 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
     time: single.querySelector("[data-single-time]"),
     status: single.querySelector("[data-single-status]"),
     title: single.querySelector(".single__title").textContent.trim(),
-    duration: Number(single.dataset.duration) || 0
+    duration: Number(single.dataset.duration) || 0,
+    startAt: Number(single.dataset.startAt) || 0
   }]));
 
   const render = () => {
@@ -44,6 +45,7 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
 
   const toggle = async (single, { auto = false } = {}) => {
     const ui = parts.get(single);
+    let seekToStart = false;
     if (active === single && !player.paused) {
       if (!auto) player.pause();
       return;
@@ -52,12 +54,25 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
       if (active) parts.get(active).status.textContent = "";
       active = single;
       player.src = new URL(single.dataset.src, document.baseURI).href;
+      seekToStart = ui.startAt > 0;
+    } else if (player.ended) {
+      seekToStart = ui.startAt > 0;
     }
     // Un solo sonido a la vez: el cancionero y la escena de apertura se silencian.
     albumAudio?.pause();
     document.dispatchEvent(new CustomEvent("elegirnos:external-audio", { detail: player }));
     ui.status.textContent = "";
     try {
+      if (seekToStart) {
+        if (player.readyState < HTMLMediaElement.HAVE_METADATA) {
+          player.load();
+          await new Promise((resolve, reject) => {
+            player.addEventListener("loadedmetadata", resolve, { once: true });
+            player.addEventListener("error", reject, { once: true });
+          });
+        }
+        player.currentTime = Math.min(ui.startAt, Math.max(0, player.duration - 0.1));
+      }
       await player.play();
     } catch {
       // Si el navegador bloquea el arranque automático, queda el botón Reproducir.

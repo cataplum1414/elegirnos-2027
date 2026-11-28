@@ -27,7 +27,7 @@ if (hasMedia) {
   if (invitation.hasAttribute("data-opening-scene")) {
     window.addEventListener("hashchange", releaseOpening, { once: true });
   }
-  const experience = await import("../experience/index.js?v=20261128-3").catch(() => null);
+  const experience = await import("../experience/index.js?v=20261128-4").catch(() => null);
   if (experience) {
     Object.assign(tracks, experience.tracks);
     album?.updateTrackLinks(tracks);

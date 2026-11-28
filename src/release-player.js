@@ -6,6 +6,7 @@ const clock = seconds => {
 export const mountReleasePlayer = ({ albumAudio } = {}) => {
   const root = document.querySelector("[data-release-player]");
   if (!root) return;
+  const backCover = document.getElementById("celebracion");
 
   const select = root.querySelector("[data-release-select]");
   const play = root.querySelector("[data-release-play]");
@@ -77,6 +78,11 @@ export const mountReleasePlayer = ({ albumAudio } = {}) => {
     audio.currentTime = Number(seek.value) * audio.duration / 1000;
   });
   audio.addEventListener("ended", () => {
+    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[active].duration;
+    if (audio.currentTime + 0.75 < duration) {
+      void start();
+      return;
+    }
     if (active < tracks.length - 1) load(active + 1, { autoplay: true });
     else render();
   });
@@ -84,10 +90,15 @@ export const mountReleasePlayer = ({ albumAudio } = {}) => {
     audio.addEventListener(event, render);
   }
   audio.addEventListener("error", () => { status.textContent = "El navegador no pudo leer este sencillo."; render(); });
-  albumAudio?.addEventListener("playing", () => { if (!audio.paused) audio.pause(); });
+  albumAudio?.addEventListener("playing", () => {
+    if (!backCover?.hidden && !audio.paused) {
+      albumAudio.pause();
+      return;
+    }
+    if (!audio.paused) audio.pause();
+  });
   document.addEventListener("elegirnos:external-audio", event => { if (event.detail !== audio && !audio.paused) audio.pause(); });
 
-  const backCover = root.closest("section");
   if (backCover) {
     new MutationObserver(() => { if (backCover.hidden && !audio.paused) audio.pause(); }).observe(backCover, { attributes: true, attributeFilter: ["hidden"] });
   }
