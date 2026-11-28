@@ -55,8 +55,10 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
       active = single;
       player.src = new URL(single.dataset.src, document.baseURI).href;
       seekToStart = ui.startAt > 0;
-    } else if (player.ended) {
-      seekToStart = ui.startAt > 0;
+    } else if (player.ended || auto) {
+      // Arranque automático o repetición: siempre desde el principio (o desde su punto de inicio).
+      if (ui.startAt > 0) seekToStart = true;
+      else player.currentTime = 0;
     }
     // Un solo sonido a la vez: el cancionero y la escena de apertura se silencian.
     albumAudio?.pause();
@@ -95,7 +97,10 @@ export const mountSingles = ({ audio: albumAudio } = {}) => {
     if (scope) {
       new MutationObserver(() => {
         if (scope.hidden) {
-          if (active === single) player.pause();
+          if (active === single) {
+            player.pause();
+            try { player.currentTime = 0; } catch { /* aún sin metadatos */ }
+          }
         // Al abrir la sección con un clic (volver a la portada, dar vuelta al disco) suena sola.
         } else if (navigator.userActivation?.isActive && !albumAudio?.muted && scope.querySelector("[data-single]") === single) {
           void toggle(single, { auto: true });
