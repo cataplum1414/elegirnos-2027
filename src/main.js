@@ -5,7 +5,7 @@ import { mountCountdown } from "./countdown.js?v=20261128-5";
 import { mountVipClub } from "./vip-club.js?v=20261128-10";
 import { mountSingles } from "./singles.js?v=20261128-6";
 import { mountBackCover } from "./back-cover.js?v=20261128-3";
-import { mountReleasePlayer } from "./release-player.js?v=20261128-1";
+import { mountReleasePlayer } from "./release-player.js?v=20261128-2";
 
 const invitation = document.documentElement;
 const hasMedia = invitation.hasAttribute("data-wedding-media");

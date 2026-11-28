@@ -28,7 +28,7 @@ Abre `http://localhost:8000`. El servidor es necesario para cargar los módulos 
 - `src/deck.js`: animación del CD y controles de reproducción.
 - `experience/`: escena animada, sobre, viñetas del cancionero y archivos de audio.
 - `src/back-cover.js`: paginación de la contraportada con enlaces directos (`#asistencia`, `#regalos`, `#club-de-fans`).
-- `src/singles.js`: reproductores de «Chapinero nos encontró» y «Seis cuadras más allá»; suenan solo al pulsar Reproducir y ceden el turno al cancionero.
+- `src/singles.js`: reproductores de «Chapinero nos encontró» y «Once cuadras más allá»; suenan solo al pulsar Reproducir y ceden el turno al cancionero.
 - `src/progress.js`: progreso de lectura.
 - `src/main.js`: inicialización e interacción de portada.
 

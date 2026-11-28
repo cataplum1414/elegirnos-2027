@@ -100,7 +100,14 @@ export const mountReleasePlayer = ({ albumAudio } = {}) => {
   document.addEventListener("elegirnos:external-audio", event => { if (event.detail !== audio && !audio.paused) audio.pause(); });
 
   if (backCover) {
-    new MutationObserver(() => { if (backCover.hidden && !audio.paused) audio.pause(); }).observe(backCover, { attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(() => {
+      if (backCover.hidden) {
+        if (!audio.paused) audio.pause();
+      } else if (navigator.userActivation?.isActive) {
+        // Al ir a la contraportada con un clic, el primer sencillo suena solo desde 0:00.
+        load(0, { autoplay: true });
+      }
+    }).observe(backCover, { attributes: true, attributeFilter: ["hidden"] });
   }
   load(0);
 };
