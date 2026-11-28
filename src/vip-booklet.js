@@ -1,4 +1,4 @@
-import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-1";
+import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-2";
 
 const pending = "Por confirmar";
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
@@ -65,6 +65,18 @@ export const renderBooklet = ({ sides = document.getElementById("vip-sides"), bo
     head.append(el("span", "", side.label), title);
     section.append(head);
     if (side.id === "d") section.append(el("p", "vip-side__note", "Estas canciones son, por ahora, parte de la experiencia digital y no necesariamente las definitivas de la ceremonia."));
+    if (side.intro) {
+      const extra = el("div", "vip-side__extra");
+      extra.append(el("p", "vip-side__subtitle", side.subtitle), el("p", "vip-side__motto", side.motto));
+      side.intro.forEach(line => extra.append(el("p", "", line)));
+      const duties = el("div", "vip-side__duties");
+      duties.append(el("h3", "", side.dutiesTitle));
+      const list = el("ul");
+      side.duties.forEach(item => list.append(el("li", "", item)));
+      duties.append(list, el("small", "", side.dutiesNote));
+      extra.append(duties);
+      section.append(extra);
+    }
     const grid = el("div", "vip-side__tracks");
     for (const track of tracks) { grid.append(trackCard(track, access.profiles?.[track.id])); shown++; }
     section.append(grid);

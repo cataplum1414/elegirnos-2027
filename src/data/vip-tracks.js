@@ -6,6 +6,12 @@ const audio = file => `./vip-audio/${file}`;
 
 export const vipSides = [
   {
+    id: "w", label: "Bienvenida", title: "La canción de bienvenida",
+    tracks: [
+      { id: "w0", code: "00", role: "Bienvenida al backstage", song: "You're My Best Friend", artist: "Queen", src: audio("w0-youre-my-best-friend.m4a"), duration: 172 }
+    ]
+  },
+  {
     id: "a", label: "Lado A", title: "Las despedidas",
     tracks: [
       { id: "a1", code: "A1", role: "Despedida de Ornella", song: "Girls Just Want to Have Fun", artist: "Cyndi Lauper", src: audio("a1-girls-just-want-to-have-fun.m4a"), duration: 235 },
@@ -32,6 +38,28 @@ export const vipSides = [
       { id: "d1", code: "D1", role: "Entrada de Jeisson", song: "Mama, I'm Coming Home", artist: "Ozzy Osbourne", src: audio("d1-mama-im-coming-home.m4a"), duration: 251 },
       { id: "d2", code: "D2", role: "Entrada de Ornella", song: "What a Wonderful World", artist: "Louis Armstrong", src: audio("d2-what-a-wonderful-world.m4a"), duration: 139 }
     ]
+  },
+  {
+    id: "e", label: "Lado E", title: "Que reviente el amplificador",
+    subtitle: "La celebración está en sus manos.",
+    motto: "Una mesa. Una banda. Una noche inolvidable.",
+    intro: [
+      "Toda gran banda necesita personas capaces de mantener viva la energía del público. Por eso hemos elegido a personas especiales para liderar cada mesa y convertir nuestra celebración en una noche inolvidable.",
+      "Su misión no es cuidar una mesa. Es convertirla en la más divertida de toda la celebración.",
+      "Prohibido quedarse sentado."
+    ],
+    dutiesTitle: "Funciones propuestas",
+    duties: [
+      "Animar e integrar a las personas de su mesa.",
+      "Motivar la participación en las actividades.",
+      "Liderar los brindis y las dinámicas asignadas.",
+      "Facilitar la comunicación con la organización de la boda.",
+      "Mantener viva la energía de la celebración."
+    ],
+    dutiesNote: "Estas funciones son preliminares y podrán actualizarse.",
+    tracks: [
+      { id: "e1", code: "E1", role: "Tour Managers", song: "Walking on Sunshine", artist: "Katrina and the Waves", src: audio("e1-walking-on-sunshine.m4a"), duration: 239 }
+    ]
   }
 ];
 
@@ -52,6 +80,8 @@ export const profileFields = [
   { key: "guest", label: "Invitado o invitada" },
   { key: "dedication", label: "Dedicatoria de Jeisson y Ornella" },
   { key: "duties", label: "Funciones en la celebración" },
+  { key: "table", label: "Número de mesa" },
+  { key: "code", label: "Código VIP individual" },
   { key: "schedule", label: "Fecha, hora y lugar" },
   { key: "instructions", label: "Instrucciones" }
 ];

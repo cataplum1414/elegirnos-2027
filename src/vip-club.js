@@ -1,4 +1,4 @@
-import { validateVipCode } from "./vip-access.js?v=20261128-d02-1";
+import { validateVipCode } from "./vip-access.js?v=20261128-d02-2";
 
 export { validateVipCode };
 

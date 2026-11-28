@@ -44,7 +44,7 @@ Mientras el sello del sobre sigue cerrado suena el tema principal de *Interstell
 
 ## Disco 02 — Backstage VIP
 
-`club-de-fans.html` es «El libreto secreto de la banda»: cuatro lados (despedidas, cortejo, padrinos y entrada al escenario) más una pista oculta, con un reproductor fijo (reproducir, pausa, anterior, siguiente, progreso, volumen y silencio) que mantiene una sola reproducción a la vez y se detiene al cerrar el backstage.
+`club-de-fans.html` es «El libreto secreto de la banda»: canción de bienvenida, cinco lados (despedidas, cortejo, padrinos, entrada al escenario y «Que reviente el amplificador» para los Tour Managers de mesa) y una pista oculta: once canciones en total, con un reproductor fijo (reproducir, pausa, anterior, siguiente, progreso, volumen y silencio) que mantiene una sola reproducción a la vez y se detiene al cerrar el backstage.
 
 - `src/data/vip-tracks.js`: catálogo público (lados, pistas, canciones). No contiene datos personales.
 - `src/vip-access.js`: capa de acceso. **Es un prototipo**: el acceso maestro de pruebas se comprueba en el navegador y no es autenticación. Documenta el contrato para validar el código en el servidor (`accessEndpoint`), que devolverá solo las pistas y fichas de cada persona.

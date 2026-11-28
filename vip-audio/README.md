@@ -1,6 +1,6 @@
 # Audio del Disco 02 — Backstage VIP
 
-Los archivos `.m4a` de esta carpeta **no se versionan** (ver `.gitignore`): son grabaciones comerciales con derechos de terceros y el carácter privado o no comercial de la boda no equivale a una autorización de distribución. Mientras no se decida cómo publicarlas (licencia, enlace a un servicio autorizado o alojamiento privado con acceso validado), la página funciona y muestra «Esta pista todavía no está disponible en esta versión».
+Los archivos `.m4a` de esta carpeta se publican por autorización expresa de Jeisson (28 nov 2026): son grabaciones comerciales con derechos de terceros y el carácter privado o no comercial de la boda no equivale a una autorización de distribución. Mientras no se decida cómo publicarlas (licencia, enlace a un servicio autorizado o alojamiento privado con acceso validado), la página funciona y muestra «Esta pista todavía no está disponible en esta versión».
 
 Para probar en local, coloca aquí los nueve archivos con estos nombres.
 
@@ -14,6 +14,8 @@ Para probar en local, coloca aquí los nueve archivos con estos nombres.
 | C2 | Stand by Me | Ben E. King | `c2-stand-by-me.m4a` | 2:58 | álbum «60's Love Songs» |
 | D1 | Mama, I'm Coming Home | Ozzy Osbourne | `d1-mama-im-coming-home.m4a` | 4:11 | álbum «No More Tears» |
 | D2 | What a Wonderful World | Louis Armstrong | `d2-what-a-wonderful-world.m4a` | 2:19 | álbum «Madagascar» (banda sonora) |
+| 00 | You're My Best Friend | Queen | `w0-youre-my-best-friend.m4a` | 2:52 | bienvenida |
+| E1 | Walking on Sunshine | Katrina & The Waves | `e1-walking-on-sunshine.m4a` | 3:59 | álbum «Massive Hits - Mallorca Party» |
 | Bonus | Good Riddance (Time of Your Life) | Green Day | `bonus-good-riddance.m4a` | 2:35 | álbum «Nimrod» |
 
 Verificación: el título y el artista de la etiqueta de cada archivo coinciden con la canción asignada. Tres archivos son versiones concretas (A2, C1 y D2) que conviene confirmar.
