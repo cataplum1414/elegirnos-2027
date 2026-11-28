@@ -29,7 +29,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css?v=20261128-17">
-    <link rel="stylesheet" href="./album-libreto.css?v=20261128-3">
+    <link rel="stylesheet" href="./album-libreto.css?v=20261128-4">
     <link rel="stylesheet" href="./singles.css?v=20261128-4">
     <link rel="stylesheet" href="./back-cover.css?v=20261128-16">
     <script type="module" id="invitation-entry" src="./src/main.js?v=20261128-17"></script>
@@ -160,24 +160,28 @@
               </details>
             </div>
             <div class="album-reader">
+              <div class="main-booklet-bar" aria-hidden="true">
+                <span>Disco 01 · Libreto principal</span>
+                <span>8 capítulos</span>
+              </div>
               <div class="booklet">
                 <header class="booklet__heading">
                   <h2 class="album-reader__title" id="album-title" tabindex="-1">Cancionero</h2>
                   <p class="chapter-status" id="chapter-status" role="status" aria-live="polite"></p>
                 </header>
                 <div class="chapters" id="chapters"></div>
-                <nav class="chapter-controls" aria-label="Páginas del libreto">
-                  <a class="chapter-control" id="chapter-previous" href="#capitulo-1" hidden>
-                    <span aria-hidden="true">←</span> Página anterior
-                  </a>
-                  <a class="chapter-control chapter-control--next" id="chapter-next" href="#capitulo-2" hidden>
-                    Página siguiente <span aria-hidden="true">→</span>
-                  </a>
-                  <a class="chapter-control chapter-control--next" id="chapter-back-cover" href="#celebracion" hidden>
-                    Dar vuelta al disco <span aria-hidden="true">↻</span>
-                  </a>
-                </nav>
               </div>
+              <nav class="chapter-controls" aria-label="Páginas del libreto">
+                <a class="chapter-control" id="chapter-previous" href="#capitulo-1" hidden>
+                  <span aria-hidden="true">←</span> Anterior
+                </a>
+                <a class="chapter-control chapter-control--next" id="chapter-next" href="#capitulo-2" hidden>
+                  Siguiente <span aria-hidden="true">→</span>
+                </a>
+                <a class="chapter-control chapter-control--next" id="chapter-back-cover" href="#celebracion" hidden>
+                  Dar vuelta al disco <span aria-hidden="true">↻</span>
+                </a>
+              </nav>
             </div>
             <div class="album-flap" aria-hidden="true"><span>Los muchachos se nos casan</span></div>
           </div>

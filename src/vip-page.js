@@ -1,7 +1,7 @@
-import { resolveAccess } from "./vip-access.js?v=20261128-d02-5";
-import { renderLibreto } from "./vip-libreto.js?v=20261128-d02-5";
-import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-5";
-import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-5";
+import { resolveAccess } from "./vip-access.js?v=20261128-d02-6";
+import { renderLibreto } from "./vip-libreto.js?v=20261128-d02-6";
+import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-6";
+import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-6";
 
 const gate = document.getElementById("vip-gate");
 const booklet = document.getElementById("vip-booklet");
@@ -64,7 +64,11 @@ const open = access => {
   const shown = libreto.count;
   guide.textContent = access.scope === "master"
     ? "Edición completa · acceso maestro (prueba)"
-    : "Tu edición del libreto";
+    : access.scope === "ornella"
+      ? "Edición privada · equipo Ornella"
+      : access.scope === "jeisson"
+        ? "Edición privada · equipo Jeisson"
+        : "Tu edición del libreto";
   gate.hidden = true;
   booklet.hidden = false;
   playerRoot.hidden = false;

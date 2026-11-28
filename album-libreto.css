@@ -4,7 +4,7 @@
   --u: calc(var(--pg) / 100);
   --wine: #6a1731; --gold: #c9a56f; --paper: #f1e6d2; --ink: #241a1d; --blue: #1f3d78;
 }
-@media (min-width: 900px) { .album-section { --pg: min(calc((100vw - 4rem) / 2), calc(100dvh - 9rem), 38rem); } }
+@media (min-width: 900px) { .album-section { --pg: min(calc((100vw - 4rem) / 2), calc(100dvh - 14rem), 38rem); } }
 .album-layout {
   grid-template-columns: minmax(0, var(--pg));
   justify-content: center;
@@ -16,7 +16,8 @@
   .album-layout { grid-template-columns: repeat(2, minmax(0, var(--pg))); gap: 0; align-items: end; }
   .album-layout::after { position: absolute; inset: 0 calc(50% - 0.14rem); width: 0.28rem; background: linear-gradient(90deg, #0006, #fff2, #0006); content: ""; pointer-events: none; z-index: 7; }
 }
-.album-reader { align-self: end; padding: var(--edge-walk-height) 0 0; border: 0; background: none; box-shadow: none; }
+.album-reader { align-self: end; display: grid; justify-items: center; padding: var(--edge-walk-height) 0 0; border: 0; background: none; box-shadow: none; perspective: 1500px; }
+.main-booklet-bar { display: flex; align-items: center; justify-content: space-between; width: var(--pg); min-height: 2.7rem; border: 1px solid #66565d; border-bottom: 0; padding: 0.55rem 0.75rem; color: #dfcfc4; background: #21181e; font: 700 clamp(0.72rem, 2.4vw, 0.9rem)/1 var(--display); letter-spacing: 0.11em; text-transform: uppercase; }
 @media (min-width: 900px) { .listening-station { align-self: end; } }
 
 /* Página izquierda: la estación de escucha como hoja oscura */
@@ -70,8 +71,9 @@
 .album-reader__title { font-size: calc(var(--u) * 6); letter-spacing: 0.01em; text-transform: uppercase; color: inherit; }
 .chapter-status { color: inherit; opacity: 0.8; font-size: calc(var(--u) * 3.2); letter-spacing: 0.08em; text-transform: uppercase; }
 .chapters { flex: 1; min-height: 0; }
-.chapter-controls { flex: none; margin-top: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 1.5); border-top: calc(var(--u) * 0.3) dashed currentColor; }
-.chapter-control { min-height: 2.75rem; font-size: calc(var(--u) * 3.8); color: inherit; }
+.chapter-controls { width: var(--pg); min-height: 3.4rem; flex: none; margin: 0; padding: 0.45rem; border: 1px solid #66565d; border-top: 0; color: #f2e4d8; background: #21181e; }
+.chapter-control { min-height: 2.5rem; border: 1px solid #8e7b82; padding: 0.45rem 0.75rem; color: inherit; font-size: clamp(0.9rem, calc(var(--u) * 3.5), 1.08rem); }
+.chapter-control--next { border-color: var(--gold); }
 
 /* Composición de cada capítulo: la imagen, la etiqueta, el título y el texto se reparten la hoja cuadrada */
 .chapter-card { position: relative; display: grid; grid-template-columns: calc(var(--u) * 36) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: calc(var(--u) * 4); row-gap: calc(var(--u) * 1); padding-block: calc(var(--u) * 3.5) 0; align-content: start; transform-style: preserve-3d; }
@@ -115,10 +117,13 @@
 .booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) { color: #f4e8da; background: linear-gradient(180deg, #171014, #2a1118); }
 
 /* Giro de hoja visible, equivalente al libreto VIP, sin tocar la animación que camina por el borde. */
-.chapter-card.is-entering { transform-origin: left center; animation: libreto-page-next 520ms cubic-bezier(.2,.75,.25,1) both; }
+.chapter-card.is-entering { transform-origin: left center; animation: libreto-page-next 720ms cubic-bezier(.2,.75,.25,1) both; }
 .chapter-card.is-entering-back { transform-origin: right center; animation-name: libreto-page-prev; }
 @keyframes libreto-page-next { from { opacity: 0.25; transform: perspective(90rem) rotateY(-16deg) translateX(4%); filter: brightness(.72); } to { opacity: 1; transform: perspective(90rem) rotateY(0) translateX(0); filter: none; } }
 @keyframes libreto-page-prev { from { opacity: 0.25; transform: perspective(90rem) rotateY(16deg) translateX(-4%); filter: brightness(.72); } to { opacity: 1; transform: perspective(90rem) rotateY(0) translateX(0); filter: none; } }
+.chapter-card.is-entering::before { position: absolute; z-index: 20; inset: calc(var(--u) * -3.5) calc(var(--u) * -6.5) 0; background: linear-gradient(90deg, transparent 18%, #fff9 48%, #0004 52%, transparent 78%); content: ""; pointer-events: none; animation: libreto-leaf-sweep 720ms ease-out both; }
+.chapter-card.is-entering-back::before { scale: -1 1; }
+@keyframes libreto-leaf-sweep { from { opacity: .9; translate: -72% 0; } to { opacity: 0; translate: 72% 0; } }
 
 /* Personalidad por lado: A papel crema, B vino oscuro con oro */
 .booklet:has(.chapter-card[data-chapter="5"]:not([hidden])), .booklet:has(.chapter-card[data-chapter="6"]:not([hidden])), .booklet:has(.chapter-card[data-chapter="7"]:not([hidden])), .booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) { --ch: #2a1118; color: #f4e8da; }

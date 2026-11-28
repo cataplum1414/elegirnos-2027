@@ -13,6 +13,14 @@
 export const accessEndpoint = "";
 
 const masterTestHash = "734a0b9d15f24e7bd0517eea2d5744163e0d79829e3ad07dea1240ea832573e1";
+const privateTestEditions = Object.freeze({
+  "9f037f25efebac87037e48a02384ca7436cdb7a9d2344e29be91ddbfd6dd28eb": {
+    scope: "jeisson", tracks: ["w0", "a2", "b2", "c2", "d1", "e1", "bonus"]
+  },
+  "d7efe6242fdada97138ab8b28d2dca572575da2cf49016bfa470393730c680ed": {
+    scope: "ornella", tracks: ["w0", "a1", "b1", "c1", "d2", "e1", "bonus"]
+  }
+});
 
 const hash = async value => {
   const bytes = new TextEncoder().encode(value);
@@ -38,7 +46,9 @@ export const resolveAccess = async value => {
   const code = value.trim().toUpperCase();
   if (!code) return { ok: false };
   if (accessEndpoint) return remoteAccess(code);
-  if (await hash(code) === masterTestHash) return { ok: true, scope: "master", tracks: "all", profiles: {} };
+  const digest = await hash(code);
+  if (digest === masterTestHash) return { ok: true, scope: "master", tracks: "all", profiles: {} };
+  if (privateTestEditions[digest]) return { ok: true, ...privateTestEditions[digest], profiles: {} };
   return { ok: false };
 };
 

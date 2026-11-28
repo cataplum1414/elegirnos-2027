@@ -1,6 +1,6 @@
 // Libreto de CD del Disco 02: páginas cuadradas, pliegue central, portada y contraportada propias.
 // Móvil: una página a la vez. Escritorio: dos páginas enfrentadas. Cero scroll vertical dentro de las páginas.
-import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-5";
+import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-6";
 
 const pending = "Por confirmar";
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -113,16 +113,18 @@ const buildGroups = (access) => {
       add(duties, list, el("p", "lb-hand", side.dutiesNote), stamp("Prohibido quedarse sentado", "lb-stamp--inv"));
       g.pages.push(duties);
     }
-    const tracksPage = page(`lb-page--tracks lb-page--tracks-${side.id}`);
-    if (side.id !== "e") {
-      tracksPage.append(el("p", "lb-tracks__cat", side.category));
-    }
-    for (const track of tracks) tracksPage.append(trackEntry(track, profile(track.id)));
-    if (side.note && side.id === "d") tracksPage.append(el("p", "lb-hand lb-tracks__note", side.note));
-    if (side.id === "a") tracksPage.append(photo("lb-photo--small", "La última gira", ""));
-    if (side.id === "b") tracksPage.append(photo("lb-photo--small", "Nuestra banda", ""));
-    if (side.id === "c") tracksPage.append(photo("lb-photo--small", "Guardianes", "./assets/libreto-bogota.webp"));
-    g.pages.push(tracksPage);
+    // Una persona o equipo por página. Así la edición maestra también mantiene
+    // separadas las despedidas y cada código privado puede omitir páginas completas.
+    tracks.forEach((track, trackIndex) => {
+      const tracksPage = page(`lb-page--tracks lb-page--tracks-${side.id}`,
+        side.id !== "e" ? el("p", "lb-tracks__cat", side.category) : null,
+        trackEntry(track, profile(track.id)));
+      if (side.note && side.id === "d") tracksPage.append(el("p", "lb-hand lb-tracks__note", side.note));
+      if (trackIndex === 0 && side.id === "a") tracksPage.append(photo("lb-photo--small", track.role, ""));
+      if (trackIndex === 0 && side.id === "b") tracksPage.append(photo("lb-photo--small", track.role, ""));
+      if (trackIndex === 0 && side.id === "c") tracksPage.append(photo("lb-photo--small", track.role, "./assets/libreto-bogota.webp"));
+      g.pages.push(tracksPage);
+    });
     groups.push(g);
   }
 
