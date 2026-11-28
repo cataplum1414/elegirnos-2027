@@ -462,9 +462,22 @@ html:has(.chase[open]) { overflow: hidden; }
 .chase__court {
   position: absolute;
   inset: 0;
-  opacity: calc(var(--magic, 0) * (1 - var(--proposal-plate, 0)));
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 900ms ease;
 }
+[data-court] .chase__court { opacity: calc(var(--magic, 0) * (1 - var(--proposal-plate, 0))); }
+.chase__court-art {
+  position: absolute;
+  height: auto;
+  translate: -50% -100%;
+  opacity: 0;
+  filter: drop-shadow(0 0.45rem 0.55rem #1b0a0a55);
+}
+[data-court] .chase__court-art { animation: court-art-in 1.15s cubic-bezier(.2,.8,.3,1) 250ms both; }
+.chase__court-art.is-cheer { animation: court-art-in 1ms both, court-art-cheer 650ms ease-out 2; }
+@keyframes court-art-in { from { opacity: 0; transform: translateY(8%) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes court-art-cheer { 45% { transform: translateY(-2%) scale(1.015); filter: drop-shadow(0 0.6rem 0.8rem #ffe39a66); } }
 .chase__figure {
   position: absolute;
   aspect-ratio: 1 / 2;
@@ -506,7 +519,7 @@ html:has(.chase[open]) { overflow: hidden; }
   filter: drop-shadow(0 0.15rem 0.2rem #3a1a1a66);
   will-change: transform;
 }
-.bird svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bird img { display: block; width: 100%; height: auto; }
 .bird__wing { transform-origin: 50px 32px; animation: bird-flap var(--flap, 0.32s) ease-in-out infinite alternate; }
 .bird__wing--far { animation-delay: -0.07s; }
 @keyframes bird-flap { from { transform: rotate(14deg); } to { transform: rotate(-58deg); } }

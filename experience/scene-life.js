@@ -106,22 +106,22 @@ export const mountLife = (screen, reducedMotion) => {
   const ringImage = screen.querySelector(".chase__ring-cut img");
   const narrow = matchMedia("(max-width: 620px)");
 
-  const figures = court.map((spot, index) => {
-    const el = document.createElement("div");
-    el.className = "chase__figure";
-    el.style.setProperty("--i", String(index));
-    el.innerHTML = figureSvg({
-      skin: pick(skins), robe: robes[index % robes.length], hair: pick(hairs), long: spot.long
-    });
-    courtLayer.append(el);
-    return { ...spot, el };
-  });
+  const courtArt = document.createElement("img");
+  courtArt.className = "chase__court-art";
+  courtArt.src = new URL("fairytale-court-v3.png", import.meta.url).href;
+  courtArt.alt = "";
+  courtArt.decoding = "async";
+  courtLayer.append(courtArt);
+  const figures = [{ u: 0.5, v: 0.985, h: 0.57, el: courtArt }];
 
-  const birds = Array.from({ length: 10 }, (_, index) => {
+  const birds = Array.from({ length: 1 }, (_, index) => {
     const el = document.createElement("div");
     el.className = "bird";
-    el.style.setProperty("--flap", `${rand(0.24, 0.38).toFixed(3)}s`);
-    el.innerHTML = birdSvg(species[index % species.length]);
+    const image = document.createElement("img");
+    image.src = new URL("fairytale-birds-v3.png", import.meta.url).href;
+    image.alt = "";
+    image.decoding = "async";
+    el.append(image);
     flock.append(el);
     return {
       el, x: 0, y: 0, vx: 0, vy: 0, scale: rand(0.72, 1.1), angle: rand(0, TAU), spin: rand(0.5, 0.95) * (index % 2 ? 1 : -1),
@@ -161,9 +161,9 @@ export const mountLife = (screen, reducedMotion) => {
       const point = castlePoint(figure.u, figure.v);
       figure.el.style.left = `${point.x}px`;
       figure.el.style.top = `${point.y}px`;
-      figure.el.style.height = `${figure.h * size * 1.3}px`;
+      figure.el.style.width = `${Math.min(width * 0.98, figure.h * size * 1.72)}px`;
     }
-    const birdWidth = clamp(size * 0.075, 36, 84);
+    const birdWidth = clamp(size * 0.46, 170, 430);
     flock.style.setProperty("--bird", `${birdWidth}px`);
   };
   new ResizeObserver(layout).observe(screen);
@@ -215,7 +215,7 @@ export const mountLife = (screen, reducedMotion) => {
         const distance = Math.hypot(point.x - pointer.x, point.y - figure.h * size * 0.65 - pointer.y);
         if (distance < best) { best = distance; near = figure; }
       }
-      for (const figure of figures) figure.el.classList.toggle("is-cheer", figure === near || (!near && figures.indexOf(figure) % 2 === 0));
+      for (const figure of figures) figure.el.classList.toggle("is-cheer", figure === near || !near);
       setTimeout(() => figures.forEach(figure => figure.el.classList.remove("is-cheer")), 900);
     }
     if (phase === "ring") sealPing = 1;
@@ -235,7 +235,8 @@ export const mountLife = (screen, reducedMotion) => {
       const start = imagePoint(0.5, 0.55, 0.5, 0.5);
       for (const bird of birds) {
         bird.x = start.x; bird.y = start.y; bird.vx = 0; bird.vy = 0; bird.retarget = 0;
-        bird.launch = 0.35 + birds.indexOf(bird) * 0.2;
+        // Las aves salen del interior solamente cuando las puertas ya terminaron de abrirse.
+        bird.launch = 3.15 + birds.indexOf(bird) * 0.2;
         bird.el.style.opacity = "0";
       }
     } else if (next === "plate") {
