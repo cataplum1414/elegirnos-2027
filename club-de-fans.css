@@ -194,3 +194,10 @@
 .vip-side__duties small { color: #66203b; font: italic 400 var(--fs-meta)/1.3 var(--serif); }
 .vip-side[aria-labelledby="vip-side-e"] .vip-side__tracks { grid-template-columns: minmax(0, 1fr); }
 .vip-side[aria-labelledby="vip-side-w"] .vip-side__tracks { grid-template-columns: minmax(0, 1fr); }
+.vip-side > header em { margin-left: auto; color: #66203b; font: italic 600 var(--fs-meta)/1.2 var(--serif); }
+.vip-side__concept { margin-top: 0.7rem; font: 400 var(--fs-text)/1.45 var(--serif); }
+.vip-track__companion { flex-basis: 100%; color: #66203b; font: italic 400 var(--fs-meta)/1.3 var(--serif); }
+.vip-side > header { flex-wrap: wrap; }
+.vip-side > header span { white-space: nowrap; }
+.vip-side > header em { flex-basis: 100%; margin-left: 0; order: 3; }
+.vip-track__companion { grid-column: 2; }

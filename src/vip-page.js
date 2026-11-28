@@ -1,7 +1,7 @@
-import { resolveAccess } from "./vip-access.js?v=20261128-d02-2";
-import { renderBooklet } from "./vip-booklet.js?v=20261128-d02-2";
-import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-2";
-import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-2";
+import { resolveAccess } from "./vip-access.js?v=20261128-d02-3";
+import { renderBooklet } from "./vip-booklet.js?v=20261128-d02-3";
+import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-3";
+import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-3";
 
 const gate = document.getElementById("vip-gate");
 const booklet = document.getElementById("vip-booklet");
