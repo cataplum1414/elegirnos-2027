@@ -52,6 +52,19 @@
     var(--ch);
   background-blend-mode: multiply, normal, normal;
   box-shadow: 0 0.5rem 1.4rem #000a;
+  isolation: isolate;
+}
+.booklet::after {
+  position: absolute;
+  z-index: 8;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  background: linear-gradient(135deg, transparent 48%, #0002 49% 53%, #fff8 54% 100%);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  content: "";
+  pointer-events: none;
 }
 .booklet__heading { flex: none; padding-bottom: calc(var(--u) * 2); border-bottom: calc(var(--u) * 0.5) solid currentColor; align-items: baseline; }
 .album-reader__title { font-size: calc(var(--u) * 6); letter-spacing: 0.01em; text-transform: uppercase; color: inherit; }
@@ -61,7 +74,8 @@
 .chapter-control { min-height: 2.75rem; font-size: calc(var(--u) * 3.8); color: inherit; }
 
 /* Composición de cada capítulo: la imagen, la etiqueta, el título y el texto se reparten la hoja cuadrada */
-.chapter-card { display: grid; grid-template-columns: calc(var(--u) * 36) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: calc(var(--u) * 4); row-gap: calc(var(--u) * 1); padding-block: calc(var(--u) * 3.5) 0; align-content: start; }
+.chapter-card { position: relative; display: grid; grid-template-columns: calc(var(--u) * 36) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: calc(var(--u) * 4); row-gap: calc(var(--u) * 1); padding-block: calc(var(--u) * 3.5) 0; align-content: start; transform-style: preserve-3d; }
+.chapter-card::after { position: absolute; right: 0; bottom: calc(var(--u) * -4); font: 700 calc(var(--u) * 2.35)/1 var(--display); letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.52; content: "Disco 01 \00b7  J\0026 O"; }
 .chapter-story { display: contents; }
 .chapter-art { grid-column: 1; grid-row: 1 / span 4; width: 100%; min-height: 0; aspect-ratio: 1; padding: 0; border: calc(var(--u) * 1.6) solid #f7f0e1; border-bottom-width: calc(var(--u) * 5); box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2) #0007; transform: rotate(-2.2deg); }
 .chapter-art::before { position: absolute; z-index: 3; top: calc(var(--u) * -3); left: 50%; width: calc(var(--u) * 11); height: calc(var(--u) * 3.6); background: #e8d9a8aa; content: ""; transform: translateX(-50%) rotate(3deg); }
@@ -72,11 +86,48 @@
 .spotify-link { grid-column: 2; grid-row: 4; align-self: end; font-size: calc(var(--u) * 3.3); }
 .chapter-art__caption { font-size: calc(var(--u) * 5); padding: calc(var(--u) * 1) calc(var(--u) * 1.8); }
 
+/* Como en el Disco 02, cada pista tiene dirección de arte propia: no son ocho tarjetas repetidas. */
+.booklet:has(.chapter-card[data-chapter="2"]:not([hidden])) { color: #fff0df; background: linear-gradient(145deg, #741a39 0 63%, #3a0e20 63% 100%); }
+.booklet:has(.chapter-card[data-chapter="2"]:not([hidden])) :is(.chapter-label, .chapter-artist) { color: var(--gold); }
+.chapter-card[data-chapter="2"] .chapter-title { font-size: calc(var(--u) * 12); text-shadow: calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 #290813; }
+
+.booklet:has(.chapter-card[data-chapter="3"]:not([hidden])) { color: #13212b; background-color: #dce5e5; background-image: linear-gradient(#1f3d7815 1px, transparent 1px), linear-gradient(90deg, #1f3d7815 1px, transparent 1px), linear-gradient(90deg, #0003, transparent 9%); background-size: calc(var(--u) * 5) calc(var(--u) * 5), calc(var(--u) * 5) calc(var(--u) * 5), auto; }
+.booklet:has(.chapter-card[data-chapter="3"]:not([hidden])) :is(.chapter-label, .chapter-artist) { color: var(--blue); }
+.chapter-card[data-chapter="3"] .chapter-art { border-color: #eef4f2; transform: rotate(-4deg); }
+.chapter-card[data-chapter="3"] .chapter-title { color: var(--blue); }
+
+.booklet:has(.chapter-card[data-chapter="4"]:not([hidden])) { color: #29180e; background: radial-gradient(circle at 82% 18%, #f6dc8d 0 7%, transparent 7.5%), linear-gradient(160deg, #e4bd68, #bd7f38); }
+.booklet:has(.chapter-card[data-chapter="4"]:not([hidden])) :is(.chapter-label, .chapter-artist) { color: #6b231d; }
+.chapter-card[data-chapter="4"] .chapter-art { border-color: #fff1c8; box-shadow: calc(var(--u) * -1) calc(var(--u) * 1) 0 #6b231d55; }
+
+.booklet:has(.chapter-card[data-chapter="5"]:not([hidden])) { color: #edf3f4; background: radial-gradient(circle at 77% 24%, #c9a56f26, transparent 20%), repeating-linear-gradient(115deg, #10171d 0 calc(var(--u) * 8), #151e25 calc(var(--u) * 8) calc(var(--u) * 16)); }
+.chapter-card[data-chapter="5"] .chapter-title { color: #fff; text-shadow: 0 0 calc(var(--u) * 3) #c9a56f55; }
+
+.booklet:has(.chapter-card[data-chapter="6"]:not([hidden])) { color: #fff2e5; background: linear-gradient(115deg, #27131c 0 48%, #681a35 48% 100%); }
+.chapter-card[data-chapter="6"] .chapter-title { color: #f5d8b3; }
+.chapter-card[data-chapter="6"] .chapter-art { border-color: #ead8c7; transform: rotate(4deg); }
+
+.booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) { color: #261619; background: repeating-linear-gradient(-8deg, transparent 0 calc(var(--u) * 4), #6a17310d calc(var(--u) * 4) calc(var(--u) * 4.4)), #ead2a8; }
+.booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) :is(.chapter-label, .chapter-artist) { color: #781531; }
+.chapter-card[data-chapter="7"] .chapter-title { color: #781531; font-size: calc(var(--u) * 9.4); transform: rotate(-1deg); }
+.chapter-card[data-chapter="7"] .chapter-art { border-color: #fff2d3; transform: rotate(-3deg); }
+
+.booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) { color: #f4e8da; background: linear-gradient(180deg, #171014, #2a1118); }
+
+/* Giro de hoja visible, equivalente al libreto VIP, sin tocar la animación que camina por el borde. */
+.chapter-card.is-entering { transform-origin: left center; animation: libreto-page-next 520ms cubic-bezier(.2,.75,.25,1) both; }
+.chapter-card.is-entering-back { transform-origin: right center; animation-name: libreto-page-prev; }
+@keyframes libreto-page-next { from { opacity: 0.25; transform: perspective(90rem) rotateY(-16deg) translateX(4%); filter: brightness(.72); } to { opacity: 1; transform: perspective(90rem) rotateY(0) translateX(0); filter: none; } }
+@keyframes libreto-page-prev { from { opacity: 0.25; transform: perspective(90rem) rotateY(16deg) translateX(-4%); filter: brightness(.72); } to { opacity: 1; transform: perspective(90rem) rotateY(0) translateX(0); filter: none; } }
+
 /* Personalidad por lado: A papel crema, B vino oscuro con oro */
 .booklet:has(.chapter-card[data-chapter="5"]:not([hidden])), .booklet:has(.chapter-card[data-chapter="6"]:not([hidden])), .booklet:has(.chapter-card[data-chapter="7"]:not([hidden])), .booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) { --ch: #2a1118; color: #f4e8da; }
 .booklet:has(.chapter-card[data-chapter="5"]:not([hidden])) .chapter-label, .booklet:has(.chapter-card[data-chapter="6"]:not([hidden])) .chapter-label, .booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) .chapter-label, .booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) .chapter-label,
 .booklet:has(.chapter-card[data-chapter="5"]:not([hidden])) .chapter-artist, .booklet:has(.chapter-card[data-chapter="6"]:not([hidden])) .chapter-artist, .booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) .chapter-artist, .booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) .chapter-artist { color: var(--gold); }
 .booklet:has(.chapter-card[data-chapter="5"]:not([hidden])) .spotify-link, .booklet:has(.chapter-card[data-chapter="6"]:not([hidden])) .spotify-link, .booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) .spotify-link, .booklet:has(.chapter-card[data-chapter="8"]:not([hidden])) .spotify-link { color: #f4e8da; }
+.booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) { color: #261619; }
+.booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) :is(.chapter-label, .chapter-artist) { color: #781531; }
+.booklet:has(.chapter-card[data-chapter="7"]:not([hidden])) .spotify-link { color: #261619; }
 /* Capítulos pares: la imagen pasa a la derecha */
 .chapter-card[data-chapter="2"], .chapter-card[data-chapter="4"], .chapter-card[data-chapter="6"], .chapter-card[data-chapter="8"] { grid-template-columns: minmax(0, 1fr) calc(var(--u) * 36); }
 .chapter-card[data-chapter="2"] .chapter-art, .chapter-card[data-chapter="4"] .chapter-art, .chapter-card[data-chapter="6"] .chapter-art, .chapter-card[data-chapter="8"] .chapter-art { grid-column: 2; transform: rotate(2.4deg); }
