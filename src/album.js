@@ -60,6 +60,7 @@ const createChapter = (chapter, index) => {
   story.append(createElement("p", "chapter-artist", chapter.artist));
   story.append(createElement("p", "chapter-copy", chapter.story));
   story.append(createSpotifyLink(chapter));
+  story.append(createElement("p", "chapter-folio", `${chapter.side} · ${String(number).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`));
 
   article.append(art, story);
   return article;

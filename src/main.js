@@ -1,4 +1,4 @@
-import { mountAlbum } from "./album.js";
+import { mountAlbum } from "./album.js?v=20261129-5";
 import { mountReadingProgress } from "./progress.js";
 import { mountDeck } from "./deck.js?v=20261128-3";
 import { mountCountdown } from "./countdown.js?v=20261128-5";
