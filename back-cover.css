@@ -399,7 +399,7 @@
 }
 
 /* ---- Modo libreto: toda la contraportada cabe en una pantalla ---- */
-.back-cover__singles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.back-cover__singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .back-cover__singles .single {
   padding: 0.6rem clamp(0.8rem, 2.4vw, 1.2rem);
   gap: 0.1rem 0.7rem;
@@ -409,8 +409,8 @@
   background: linear-gradient(90deg, #261d29, #17151a 80%);
 }
 .back-cover__singles .single + .single { border-left: 1px solid #8a6f78; }
-.back-cover__singles .single__play { width: 2.7rem; height: 2.7rem; }
-.back-cover__singles .single__icon { width: 1.15rem; height: 1.15rem; }
+.back-cover__singles .single__play { width: 2.25rem; height: 2.25rem; border-width: 1px; }
+.back-cover__singles .single__icon { width: 0.95rem; height: 0.95rem; }
 .back-cover__singles .single__kicker { font-size: 0.74rem; }
 .back-cover__singles .single__title { margin-top: 0.05rem; font-size: clamp(1.1rem, 2.3vw, 1.4rem); }
 .back-cover__singles .single__time { font-size: 0.85rem; }
@@ -462,7 +462,7 @@
   .back-cover__singles { grid-template-columns: minmax(0, 1fr); }
   .back-cover__singles .single + .single { border-left: 0; }
   .back-cover__singles .single { padding-block: 0.45rem; }
-  .back-cover__singles .single__play { width: 2.45rem; height: 2.45rem; }
+  .back-cover__singles .single__play { width: 2rem; height: 2rem; }
   .back-cover__singles .single__seek { display: none; }
   .back-cover__singles .single { grid-template-areas: "play meta time" "status status status"; }
   .is-booklet .back-cover__hero { padding-block: 0.6rem; }
