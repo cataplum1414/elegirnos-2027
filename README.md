@@ -37,3 +37,7 @@ Con el sonido activo se reproduce la canción de la página abierta. Al terminar
 El orden musical y los textos narrativos son una propuesta editorial pendiente de validación por la pareja antes de la publicación definitiva.
 
 La portada y el arte del cancionero se sirven desde `assets/`. La fotografía de Bogotá tiene sus créditos y licencia en la contraportada. Las fuentes Barlow Condensed y Source Serif 4 se sirven desde `assets/fonts/` con sus licencias OFL.
+
+## Música de la zona del sobre
+
+Mientras el sello del sobre sigue cerrado suena el tema principal de *Interstellar* (Hans Zimmer) desde el segundo 20 (`experience/interestelar-tema-principal.m4a`). Es una grabación con derechos de terceros; su uso en esta invitación lo autorizó el propietario del proyecto para uso privado y sin fines comerciales. Al romper el sello se detiene y empieza «Chapinero nos encontró» desde 0:00.

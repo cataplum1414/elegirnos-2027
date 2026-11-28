@@ -6,6 +6,9 @@ const asset = file => new URL(file, import.meta.url).href;
 const score = asset("musica-de-la-intro.m4a");
 // Media time at the first full phrase of the instrumental envelope loop.
 const ambienceStart = 76.8;
+// Tema que acompaña la zona de la carta y el sobre, desde el segundo 20.
+const envelopeTheme = asset("interestelar-tema-principal.m4a");
+const themeStart = 20;
 const storyRate = 0.80;
 const art = {
   premiere: asset("intro-entradas-cine.webp"),
@@ -144,6 +147,43 @@ export const mount = ({ audio, deck }) => {
     audio.pause();
   };
 
+  // Música del sobre: reemplaza al final de la partitura de apertura mientras el sello sigue cerrado.
+  const theme = new Audio();
+  theme.preload = "none";
+  theme.src = envelopeTheme;
+  const syncTheme = () => cover.toggleAttribute("data-theme-playing", !theme.paused);
+  const stopTheme = () => theme.pause();
+  const startTheme = async () => {
+    try {
+      if (theme.readyState < HTMLMediaElement.HAVE_METADATA) {
+        theme.load();
+        await new Promise((resolve, reject) => {
+          theme.addEventListener("loadedmetadata", resolve, { once: true });
+          theme.addEventListener("error", reject, { once: true });
+        });
+      }
+      theme.currentTime = themeStart;
+      await theme.play();
+      if (!holdingScore) {
+        stopTheme();
+        return;
+      }
+      stopMusic();
+      document.dispatchEvent(new CustomEvent("elegirnos:external-audio", { detail: theme }));
+    } catch {
+      // Si no puede sonar, sigue la música de apertura.
+    }
+  };
+  theme.addEventListener("ended", () => {
+    if (!holdingScore) return;
+    theme.currentTime = themeStart;
+    void theme.play().catch(() => {});
+  });
+  for (const event of ["play", "pause", "emptied"]) theme.addEventListener(event, syncTheme);
+  document.addEventListener("elegirnos:external-audio", event => {
+    if (event.detail !== theme) stopTheme();
+  });
+
   const startMusic = async () => {
     const pending = ++attempt;
     const position = elapsed / storyRate;
@@ -245,6 +285,9 @@ export const mount = ({ audio, deck }) => {
   };
 
   const launch = () => {
+    // Se va descargando mientras corre la escena para que esté listo al llegar al sobre.
+    theme.preload = "auto";
+    theme.load();
     dialog.showModal();
     leaveEntry();
     frame = requestAnimationFrame(tick);
@@ -328,12 +371,14 @@ export const mount = ({ audio, deck }) => {
     cancelAnimationFrame(frame);
     holdingScore = completed && musicWanted && heardMusic;
     if (!holdingScore) releaseScore({ withSound: false });
+    else void startTheme();
     if (completed) envelope.present({ focus: true });
     else presentEntry({ focus: true });
   });
 
   const releaseScore = ({ withSound = true } = {}) => {
     holdingScore = false;
+    stopTheme();
     stopMusic();
     audio.preload = originalPreload;
     deck.endIntro({ withSound });
