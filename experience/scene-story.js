@@ -14,11 +14,11 @@ export const ceremony = {
   court: afterKey(29.17),
   proposal: afterKey(30.92),
   ringIn: afterKey(33.67),
-  ringOut: afterKey(37.92),
-  reply: afterKey(38.92),
-  invitation: afterKey(43.22),
-  dissolve: afterKey(47.62),
-  end: afterKey(49.27)
+  ringOut: afterKey(36.50),
+  reply: afterKey(37.40),
+  invitation: afterKey(40.60),
+  dissolve: afterKey(43.60),
+  end: afterKey(45.00)
 };
 
 const scenes = [

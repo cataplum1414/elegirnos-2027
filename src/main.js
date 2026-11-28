@@ -1,6 +1,6 @@
-import { mountAlbum } from "./album.js?v=20261129-5";
+import { mountAlbum } from "./album.js?v=20261129-2";
 import { mountReadingProgress } from "./progress.js";
-import { mountDeck } from "./deck.js?v=20261128-3";
+import { mountDeck } from "./deck.js?v=20261129-2";
 import { mountCountdown } from "./countdown.js?v=20261128-5";
 import { mountVipClub } from "./vip-club.js?v=20261128-d02-5";
 import { mountSingles } from "./singles.js?v=20261128-6";
@@ -27,7 +27,7 @@ if (hasMedia) {
   if (invitation.hasAttribute("data-opening-scene")) {
     window.addEventListener("hashchange", releaseOpening, { once: true });
   }
-  const experience = await import("../experience/index.js?v=20261128-11").catch(() => null);
+  const experience = await import("../experience/index.js?v=20261129-1").catch(() => null);
   if (experience) {
     Object.assign(tracks, experience.tracks);
     album?.updateTrackLinks(tracks);

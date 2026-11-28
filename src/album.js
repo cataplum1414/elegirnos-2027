@@ -188,8 +188,14 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
   index.addEventListener("click", navigateFromLink);
   previous.addEventListener("click", navigateFromLink);
   next.addEventListener("click", navigateFromLink);
-  deckPrevious?.addEventListener("click", () => activate(activeIndex - 1, { updateHash: true }));
-  deckNext?.addEventListener("click", () => activate(activeIndex + 1, { updateHash: true }));
+  const reveal = () => {
+    const book = album.querySelector(".booklet");
+    const rect = book?.getBoundingClientRect();
+    if (!rect || (rect.top >= 0 && rect.bottom <= innerHeight)) return;
+    book.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  deckPrevious?.addEventListener("click", () => { activate(activeIndex - 1, { updateHash: true }); reveal(); });
+  deckNext?.addEventListener("click", () => { activate(activeIndex + 1, { updateHash: true }); reveal(); });
 
   index.addEventListener("keydown", (event) => {
     const current = links.indexOf(document.activeElement);
@@ -258,6 +264,7 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
       const focused = document.activeElement;
       const focusInsidePage = cards[activeIndex].contains(focused);
       activate(activeIndex + 1, { updateHash: true });
+      reveal();
       if (focusInsidePage || (focused === next && next.hidden)) {
         cards[activeIndex].querySelector("h3").focus({ preventScroll: true });
       }

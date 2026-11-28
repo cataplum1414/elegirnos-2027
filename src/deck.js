@@ -69,8 +69,29 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     render();
   };
 
-  const loadSelected = () => {
+  // Transición entre canciones: la actual baja en un instante y la nueva sube con suavidad.
+  let rampToken = 0;
+  let loadToken = 0;
+  const ramp = (to, milliseconds) => new Promise(resolve => {
+    const token = ++rampToken;
+    const from = audio.volume;
+    const began = performance.now();
+    const step = now => {
+      if (token !== rampToken) { resolve(); return; }
+      const progress = Math.min(1, (now - began) / milliseconds);
+      audio.volume = from + (to - from) * progress;
+      if (progress < 1) requestAnimationFrame(step); else resolve();
+    };
+    requestAnimationFrame(step);
+  });
+
+  const loadSelected = async () => {
+    const token = ++loadToken;
+    if (playing && !audio.paused && !intro && !audio.muted) await ramp(0, 260);
+    if (token !== loadToken) return;
     pause();
+    if (bookOpen && enabled && source) audio.volume = 0;
+    else { rampToken++; audio.volume = 1; }
     if (bookOpen && source) audio.src = source;
     else audio.removeAttribute("src");
     audio.load();
@@ -111,6 +132,8 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   };
 
   const beginIntro = () => {
+    rampToken++;
+    audio.volume = 1;
     intro = true;
     enabled = true;
     audio.muted = false;
@@ -132,6 +155,7 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   audio.addEventListener("playing", () => {
     if (intro) return;
     playing = true;
+    if (audio.volume < 1) void ramp(1, 900);
     status.textContent = `Sonando · ${title}`;
     render();
   });

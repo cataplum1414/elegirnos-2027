@@ -1,4 +1,4 @@
-import { ceremony } from "./scene-story.js?v=20261128-2";
+import { ceremony } from "./scene-story.js?v=20261129-1";
 
 // Capa viva de la escena: pájaros, corte que recibe a los invitados, aura de Ornella,
 // brillo del anillo y chispas del sobre. Todo responde al dedo o al puntero.

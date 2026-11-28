@@ -167,8 +167,8 @@ html:has(.chase[open]) { overflow: hidden; }
 }
 [data-beat="proposal"] .chase__cut-in--proposal { animation: proposal-camera 4.6s cubic-bezier(.2,.65,.25,1) both; }
 @keyframes proposal-camera { from { transform: scale(1.025) translateY(.8%); } to { transform: scale(1.065) translateY(-.5%); } }
-[data-beat="reply"] .chase__cut-in--letter { animation: reply-camera 4.1s ease-out both; }
-[data-beat="invitation"] .chase__cut-in--letter { animation: invitation-camera 4.1s ease-out both; }
+[data-beat="reply"] .chase__cut-in--letter { animation: reply-camera 3.2s ease-out both; }
+[data-beat="invitation"] .chase__cut-in--letter { animation: invitation-camera 3s ease-out both; }
 @keyframes reply-camera { from { transform: scale(1.07); } to { transform: scale(1.025); } }
 @keyframes invitation-camera { from { transform: scale(1.025); } to { transform: scale(1.075); } }
 

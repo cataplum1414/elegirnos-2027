@@ -1,6 +1,6 @@
-import { mountMotion } from "./scene-motion.js?v=20261128-3";
-import { mountLife } from "./scene-life.js?v=20261128-3";
-import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261128-3";
+import { mountMotion } from "./scene-motion.js?v=20261129-1";
+import { mountLife } from "./scene-life.js?v=20261129-1";
+import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261129-1";
 import { mountEnvelope } from "./envelope.js";
 
 const asset = file => new URL(file, import.meta.url).href;
@@ -88,7 +88,7 @@ export const mount = ({ audio, deck }) => {
   const root = document.documentElement;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = asset("scene.css?v=20261128-7");
+  style.href = asset("scene.css?v=20261129-1");
 
   const dialog = document.createElement("dialog");
   dialog.className = "chase";
@@ -106,6 +106,7 @@ export const mount = ({ audio, deck }) => {
         <nav class="chase__navigation" aria-label="Recorrido de escenas">
           <button type="button" id="chase-previous"><span aria-hidden="true">←</span> Escena anterior</button>
           <button type="button" id="chase-next">Escena siguiente <span aria-hidden="true">→</span></button>
+          <button type="button" id="chase-skip">Saltar al sobre</button>
         </nav>
         <div class="chase__actions">
           <button type="button" id="chase-play" autofocus>Activar música</button>
@@ -123,6 +124,7 @@ export const mount = ({ audio, deck }) => {
   const pause = dialog.querySelector("#chase-pause");
   const previous = dialog.querySelector("#chase-previous");
   const next = dialog.querySelector("#chase-next");
+  const skip = dialog.querySelector("#chase-skip");
   const startEntry = document.getElementById("opening-start");
   const silentEntry = document.getElementById("opening-silent");
   const entryStatus = document.getElementById("opening-status");
@@ -416,6 +418,15 @@ export const mount = ({ audio, deck }) => {
   };
   previous.addEventListener("click", () => moveScene(-1));
   next.addEventListener("click", () => moveScene(1));
+  skip.addEventListener("click", () => {
+    if (!dialog.open) return;
+    elapsed = ceremony.invitation + 0.4;
+    lastTick = null;
+    dialog.style.removeProperty("--exit-opacity");
+    draw(elapsed);
+    describe();
+    if (musicWanted && !paused) void startMusic();
+  });
   sound.addEventListener("click", () => {
     musicWanted = !musicWanted;
     updateSound();
