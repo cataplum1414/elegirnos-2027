@@ -332,44 +332,20 @@ export const mountLife = (screen, reducedMotion) => {
 
     if (phase === "plate") {
       const aura = imagePoint(0.3, 0.3, 0.5, 0.55);
-      drawSprite(glows.rose, aura.x, aura.y, size * (0.26 + 0.03 * pulse), 0.26 + 0.1 * pulse);
-      for (let i = 0; i < 2; i++) {
-        const angle = rand(0, TAU);
-        const radius = rand(0.05, 0.2) * size;
-        emit(aura.x + Math.cos(angle) * radius, aura.y + Math.sin(angle) * radius * 1.15, {
-          angle: angle + Math.PI / 2, speed: rand(20, 55), rise: -14, swirl: 1.4, cx: aura.x, cy: aura.y, size: rand(0.01, 0.026)
-        });
-      }
-      if (pointerOn) {
-        for (let i = 0; i < (pointer.down ? 4 : 2); i++) emit(pointer.x + rand(-12, 12), pointer.y + rand(-12, 12), { speed: rand(20, 90), rise: -20 });
-      }
-      // El anillo de Jeisson brilla en la propuesta.
+      drawSprite(glows.rose, aura.x, aura.y, size * (0.19 + 0.012 * pulse), 0.11 + 0.035 * pulse);
+      // Una sola respiración de luz en el estuche; sin estrellas superpuestas.
       const ring = imagePoint(0.545, 0.385, 0.5, 0.55);
       const near = pointerOn && Math.hypot(pointer.x - ring.x, pointer.y - ring.y) < size * 0.14;
-      const power = near || pointer.down ? 1.7 : 1;
-      drawSprite(glows.gold, ring.x, ring.y, size * 0.05 * power * (0.8 + 0.4 * pulse), 0.4 + 0.25 * pulse);
-      drawSprite(starSprite, ring.x, ring.y, size * 0.036 * power * (0.6 + 0.5 * pulse), 0.8, now * 0.0006);
-      drawSprite(starSprite, ring.x, ring.y, size * 0.022 * power * (1.2 - 0.5 * pulse), 0.65, -now * 0.0009 + 0.6);
-      ringTwinkle -= dt;
-      if (ringTwinkle <= 0 || near) {
-        ringTwinkle = near ? 0.06 : rand(0.25, 0.5);
-        emit(ring.x + rand(-0.035, 0.035) * size, ring.y + rand(-0.03, 0.03) * size, { speed: rand(4, 24), life: rand(0.5, 1), size: rand(0.014, 0.03), sprite: "star" });
-      }
+      const power = near || pointer.down ? 1.22 : 1;
+      drawSprite(glows.gold, ring.x, ring.y, size * 0.036 * power * (0.9 + 0.12 * pulse), 0.28 + 0.1 * pulse);
     }
 
     if (phase === "ring") {
       const gem = gemPoint();
       const near = pointerOn && Math.hypot(pointer.x - gem.x, pointer.y - gem.y) < gem.side * 0.28;
-      const power = near || pointer.down ? 1.55 : 1;
-      drawSprite(glows.gold, gem.x, gem.y, gem.side * 0.3 * power, 0.5 + 0.28 * pulse);
-      drawSprite(glows.white, gem.x, gem.y, gem.side * 0.12 * power, 0.55 + 0.35 * pulse);
-      drawSprite(starSprite, gem.x, gem.y, gem.side * 0.2 * power * (0.7 + 0.45 * pulse), 0.95, now * 0.0005);
-      drawSprite(starSprite, gem.x, gem.y, gem.side * 0.12 * power * (1.25 - 0.5 * pulse), 0.85, -now * 0.0008);
-      ringTwinkle -= dt;
-      if (ringTwinkle <= 0) {
-        ringTwinkle = near ? 0.04 : rand(0.1, 0.22);
-        emit(gem.x + rand(-0.17, 0.17) * gem.side, gem.y + rand(-0.12, 0.2) * gem.side, { speed: rand(4, 30), life: rand(0.5, 1.1), size: rand(0.012, 0.03), sprite: "star" });
-      }
+      const power = near || pointer.down ? 1.2 : 1;
+      drawSprite(glows.rose, gem.x, gem.y, gem.side * 0.16 * power * (0.96 + 0.06 * pulse), 0.34 + 0.08 * pulse);
+      drawSprite(glows.gold, gem.x, gem.y, gem.side * 0.075 * power, 0.42 + 0.1 * pulse);
       if (sealPing > 0) {
         sealPing = Math.max(0, sealPing - dt * 1.4);
         const ripple = 1 - sealPing;
@@ -395,22 +371,14 @@ export const mountLife = (screen, reducedMotion) => {
         };
       };
       const seal = place(0.485, 0.672);
-      drawSprite(glows.gold, seal.x, seal.y, size * (0.1 + 0.025 * pulse), 0.38 + 0.25 * pulse);
-      drawSprite(starSprite, seal.x - size * 0.012, seal.y - size * 0.012, size * 0.02 * (0.7 + 0.6 * pulse), 0.55 * pulse + 0.15, now * 0.0004);
+      drawSprite(glows.gold, seal.x, seal.y, size * (0.065 + 0.008 * pulse), 0.22 + 0.08 * pulse);
       sealPing -= dt * 0.6;
       if (sealPing < -1.6) sealPing = 1;
       if (sealPing > 0) drawSprite(glows.white, seal.x, seal.y, size * (0.06 + 0.2 * (1 - sealPing)), sealPing * 0.55);
-      // Luz del proyector con parpadeo.
+      // La luz del proyector queda como continuidad del cine, sin lluvia de partículas.
       const projector = place(0.52, 0.14);
       const flicker = 0.7 + 0.3 * Math.sin(now * 0.021) * Math.sin(now * 0.0071);
-      drawSprite(glows.gold, projector.x, projector.y, size * 0.16, 0.22 * flicker);
-      // Barrido de luz sobre el sobre.
-      const sweep = ((now / 2600) % 1.6) - 0.3;
-      const sweepPoint = place(0.25 + sweep * 0.55, 0.63);
-      drawSprite(glows.white, sweepPoint.x, sweepPoint.y, size * 0.12, 0.2);
-      // Polvo dorado que sube.
-      if (Math.random() < 0.7) emit(rand(0, width), rand(0.55, 1) * height, { angle: -Math.PI / 2 + rand(-0.5, 0.5), speed: rand(10, 36), life: rand(1.6, 3), size: rand(0.008, 0.02), sprite: pick(["gold", "gold", "white"]) });
-      if (pointerOn && Math.random() < 0.8) emit(pointer.x + rand(-10, 10), pointer.y + rand(-10, 10), { speed: rand(20, 80), rise: -20, size: rand(0.01, 0.024) });
+      drawSprite(glows.gold, projector.x, projector.y, size * 0.11, 0.12 * flicker);
     }
 
     for (let i = particles.length - 1; i >= 0; i--) {

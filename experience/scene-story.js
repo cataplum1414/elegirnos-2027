@@ -35,7 +35,7 @@ const scenes = [
   { start: ceremony.lookOut, name: "castle", caption: "", description: "Las puertas se abren a un castillo de cuento con torres de piedra y ventanas iluminadas." },
   { start: ceremony.portrait, name: "princess", caption: "Ornella · Ahora quiero mostrarte mi mundo.", description: "Ornella abre el telón del cine convertido en castillo; una estela dorada une sus manos con la pantalla y lo invita a entrar en su mundo de cuento." },
   { start: ceremony.proposal, name: "proposal", caption: "Jeisson · ¿Te quieres casar conmigo?", description: "En el castillo, Jeisson se arrodilla con su traje de príncipe y le ofrece el anillo de rubí a Ornella, vestida de rosa." },
-  { start: ceremony.ringIn, name: "ruby", caption: "", description: "El rubí brilla en la caja que Jeisson llevaba escondida." },
+  { start: ceremony.ringIn, name: "ruby", caption: "Jeisson · Un rubí para el comienzo de nuestra historia.", description: "El brillo se concentra en el rubí dentro del estuche de corazón que Jeisson llevaba escondido." },
   { start: ceremony.reply, name: "reply", caption: "Ornella · Sí. Y la próxima vez, vamos juntos.", description: "Ornella acepta. Los dos sonríen y sostienen una invitación de papel marfil." },
   { start: ceremony.invitation, name: "invitation", caption: "Ornella y Jeisson · Ahora, abre nuestro sobre.", description: "Los dos acercan hacia el público el sobre atado con cordón y sellado con lacre." },
   { start: ceremony.dissolve, name: "end", caption: "", description: "La escena termina y aparece el sobre sellado de la invitación." }

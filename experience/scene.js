@@ -1,5 +1,5 @@
 import { mountMotion } from "./scene-motion.js?v=20261128-3";
-import { mountLife } from "./scene-life.js?v=20261128-2";
+import { mountLife } from "./scene-life.js?v=20261128-3";
 import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261128-3";
 import { mountEnvelope } from "./envelope.js";
 
@@ -88,7 +88,7 @@ export const mount = ({ audio, deck }) => {
   const root = document.documentElement;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = asset("scene.css?v=20261128-6");
+  style.href = asset("scene.css?v=20261128-7");
 
   const dialog = document.createElement("dialog");
   dialog.className = "chase";
