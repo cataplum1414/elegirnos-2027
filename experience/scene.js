@@ -1,4 +1,5 @@
 import { mountMotion } from "./scene-motion.js?v=20261128-2";
+import { mountLife } from "./scene-life.js?v=20261128-2";
 import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261128-2";
 import { mountEnvelope } from "./envelope.js";
 
@@ -32,6 +33,7 @@ const stage = `
   <div class="chase__screen" aria-hidden="true">
     <img class="chase__scenery chase__scenery--space" src="${art.corridor}" alt="" fetchpriority="high">
     <img class="chase__scenery chase__scenery--castle" src="${art.castle}" alt="" fetchpriority="low">
+    <div class="chase__court"></div>
     <div class="chase__light"></div>
     <div class="chase__transport">
       <img src="${art.ship}" alt="">
@@ -67,18 +69,19 @@ const stage = `
     <div class="chase__gate-light"></div>
     <img class="chase__cut-in chase__cut-in--key" src="${art.keyClose}" alt="" fetchpriority="low">
     <img class="chase__cut-in chase__cut-in--orne" src="${art.orneClose}" alt="" fetchpriority="low">
-    <div class="chase__birds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="chase__stardust"><i></i><i></i><i></i><i></i><i></i></div>
     <img class="chase__cut-in chase__cut-in--proposal" src="${art.proposal}" alt="" fetchpriority="low">
+    <div class="chase__flock"></div>
     <div class="chase__ring-cut"><img src="${art.ring}" alt="" fetchpriority="low"></div>
     <img class="chase__cut-in chase__cut-in--letter" src="${art.letter}" alt="" fetchpriority="low">
+    <canvas class="chase__fx"></canvas>
   </div>`;
 
 export const mount = ({ audio, deck }) => {
   const root = document.documentElement;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = asset("scene.css?v=20261128-3");
+  style.href = asset("scene.css?v=20261128-4");
 
   const dialog = document.createElement("dialog");
   dialog.className = "chase";
@@ -118,7 +121,9 @@ export const mount = ({ audio, deck }) => {
   const entryStatus = document.getElementById("opening-status");
   const originalPreload = audio.preload;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const draw = mountMotion(screen, reducedMotion);
+  const motion = mountMotion(screen, reducedMotion);
+  const life = mountLife(screen, reducedMotion);
+  const draw = time => { motion(time); life.update(time); };
   let elapsed = 0;
   let lastTick = null;
   let frame = 0;
@@ -152,8 +157,32 @@ export const mount = ({ audio, deck }) => {
   theme.preload = "none";
   theme.src = envelopeTheme;
   const syncTheme = () => cover.toggleAttribute("data-theme-playing", !theme.paused);
-  const stopTheme = () => theme.pause();
-  const startTheme = async () => {
+  let themeToken = 0;
+  let crossfaded = false;
+  let themeBusy = false;
+  const stopTheme = () => {
+    themeToken++;
+    crossfaded = false;
+    themeBusy = false;
+    theme.pause();
+    theme.volume = 1;
+  };
+  // Baja la partitura de apertura mientras sube el tema del sobre.
+  const crossfade = (milliseconds, token) => new Promise(resolve => {
+    const began = performance.now();
+    const step = now => {
+      if (token !== themeToken) { resolve(false); return; }
+      const progress = Math.min(1, (now - began) / milliseconds);
+      theme.volume = progress * progress * (3 - 2 * progress);
+      audio.volume = 1 - theme.volume;
+      if (progress < 1) requestAnimationFrame(step);
+      else resolve(true);
+    };
+    requestAnimationFrame(step);
+  });
+  const startTheme = async ({ blend = false } = {}) => {
+    const token = ++themeToken;
+    themeBusy = true;
     try {
       if (theme.readyState < HTMLMediaElement.HAVE_METADATA) {
         theme.load();
@@ -161,21 +190,32 @@ export const mount = ({ audio, deck }) => {
           theme.addEventListener("loadedmetadata", resolve, { once: true });
           theme.addEventListener("error", reject, { once: true });
         });
+        if (token !== themeToken) return;
       }
       theme.currentTime = themeStart;
+      theme.volume = blend ? 0 : 1;
       await theme.play();
-      if (!holdingScore) {
+      if (token !== themeToken) return;
+      if (!blend && !holdingScore) {
         stopTheme();
         return;
       }
-      stopMusic();
+      crossfaded = true;
       document.dispatchEvent(new CustomEvent("elegirnos:external-audio", { detail: theme }));
+      if (blend) {
+        const done = await crossfade(3200, token);
+        if (!done) return;
+      }
+      stopMusic();
+      audio.volume = 1;
+      themeBusy = false;
     } catch {
       // Si no puede sonar, sigue la música de apertura.
+      if (token === themeToken) { theme.volume = 1; audio.volume = 1; themeBusy = false; }
     }
   };
   theme.addEventListener("ended", () => {
-    if (!holdingScore) return;
+    if (!crossfaded) return;
     theme.currentTime = themeStart;
     void theme.play().catch(() => {});
   });
@@ -241,6 +281,9 @@ export const mount = ({ audio, deck }) => {
 
     draw(elapsed);
     describe();
+    if (!crossfaded && !themeBusy && musicWanted && heardMusic && elapsed >= ceremony.invitation - 0.4 && theme.paused) {
+      void startTheme({ blend: true });
+    }
     if (elapsed >= ceremony.dissolve) {
       if (before < ceremony.dissolve) envelope.present();
       const opacity = 1 - fade(elapsed, ceremony.dissolve, ceremony.end - ceremony.dissolve);
@@ -288,6 +331,9 @@ export const mount = ({ audio, deck }) => {
     // Se va descargando mientras corre la escena para que esté listo al llegar al sobre.
     theme.preload = "auto";
     theme.load();
+    // Desbloquea el audio del tema dentro del gesto del usuario (iOS y Android).
+    theme.muted = true;
+    void theme.play().then(() => { theme.pause(); theme.muted = false; }).catch(() => { theme.muted = false; });
     dialog.showModal();
     leaveEntry();
     frame = requestAnimationFrame(tick);
@@ -338,6 +384,10 @@ export const mount = ({ audio, deck }) => {
     if (!dialog.open || target === null) return;
     elapsed = target + (paused && target > 0 ? 0.48 : 0);
     lastTick = null;
+    if (crossfaded && elapsed < ceremony.invitation - 0.4) {
+      stopTheme();
+      audio.volume = 1;
+    }
     dialog.style.removeProperty("--exit-opacity");
     draw(elapsed);
     describe();
@@ -350,8 +400,11 @@ export const mount = ({ audio, deck }) => {
   sound.addEventListener("click", () => {
     musicWanted = !musicWanted;
     updateSound();
-    if (!musicWanted) stopMusic();
-    else if (!paused) void startMusic();
+    if (!musicWanted) { stopMusic(); stopTheme(); audio.volume = 1; }
+    else if (!paused) {
+      void startMusic();
+      if (elapsed >= ceremony.invitation - 0.4) void startTheme({ blend: true });
+    }
   });
   pause.addEventListener("click", () => {
     paused = !paused;
@@ -360,9 +413,13 @@ export const mount = ({ audio, deck }) => {
     if (paused) {
       cancelAnimationFrame(frame);
       stopMusic();
+      if (crossfaded || themeBusy) { theme.pause(); }
     } else {
       lastTick = null;
-      if (musicWanted) void startMusic();
+      if (musicWanted) {
+        if (crossfaded) void theme.play().catch(() => {});
+        else void startMusic();
+      }
       frame = requestAnimationFrame(tick);
     }
   });
@@ -371,7 +428,7 @@ export const mount = ({ audio, deck }) => {
     cancelAnimationFrame(frame);
     holdingScore = completed && musicWanted && heardMusic;
     if (!holdingScore) releaseScore({ withSound: false });
-    else void startTheme();
+    else if (theme.paused) void startTheme();
     if (completed) envelope.present({ focus: true });
     else presentEntry({ focus: true });
   });
