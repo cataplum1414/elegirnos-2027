@@ -100,3 +100,12 @@
 @media (prefers-reduced-motion: reduce) { .chapter-card.is-entering, .chapter-card.is-entering-back { animation: none; } }
 @media (min-width: 900px) { .chapter-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); } .chapter-art { grid-column: 1; grid-row: 1; } .chapter-story { grid-column: 2; grid-row: 1; } }
 .listening-station .cd-tray__label, .listening-station .cd-tray small { display: none; }
+
+/* Mejoras de uso táctil: objetivos de al menos 44 px y textos mínimos legibles */
+.listening-station .deck-controls .deck-transport { width: 2.75rem; height: 2.75rem; }
+.listening-station .deck-controls #deck-play { width: 3rem; height: 3rem; }
+.deck-controls input[type="range"] { height: 1.6rem; margin-block: 0.3rem 0; accent-color: #e3a1b2; }
+.chapter-index__link { min-height: 2.75rem; }
+.chapter-folio { font-size: max(0.75rem, calc(var(--u) * 2.8)); }
+.release-countdown small, .release-countdown__digits small { font-size: 0.78rem; }
+.album-tools a, .vip-page a[href="./index.html"], .vip-page main > a { min-height: 2.75rem; display: inline-flex; align-items: center; }
