@@ -28,10 +28,10 @@
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="stylesheet" href="./styles.css?v=20261128-13">
+    <link rel="stylesheet" href="./styles.css?v=20261128-14">
     <link rel="stylesheet" href="./singles.css?v=20261128-2">
-    <link rel="stylesheet" href="./back-cover.css?v=20261128-6">
-    <script type="module" id="invitation-entry" src="./src/main.js?v=20261128-11"></script>
+    <link rel="stylesheet" href="./back-cover.css?v=20261128-7">
+    <script type="module" id="invitation-entry" src="./src/main.js?v=20261128-12"></script>
     <noscript>
       <style>
         .cover__entry, .back-cover__nav a[href="#historia"] { display: none; }
@@ -134,19 +134,22 @@
                 </div>
               </div>
               <div class="deck-controls" id="deck-controls" hidden>
-                <nav class="deck-navigation" aria-label="Cambiar de canción">
+                <div class="deck-actions" role="group" aria-label="Controles de reproducción">
                   <button type="button" class="deck-transport" id="deck-previous" aria-label="Canción anterior" title="Canción anterior" aria-disabled="true">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="2.4" height="14" rx="1.2"/><path d="M19 5.5 8 12l11 6.5z"/></svg>
+                  </button>
+                  <button type="button" class="deck-transport" id="deck-play" aria-label="Activar música" title="Activar música">
+                    <svg class="deck-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
+                    <svg class="deck-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
                   </button>
                   <button type="button" class="deck-transport" id="deck-next" aria-label="Canción siguiente" title="Canción siguiente">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="17.6" y="5" width="2.4" height="14" rx="1.2"/><path d="m5 5.5 11 6.5-11 6.5z"/></svg>
                   </button>
-                </nav>
-                <button type="button" class="deck-transport" id="deck-play" aria-label="Activar música" title="Activar música">
-                  <svg class="deck-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
-                  <svg class="deck-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
-                </button>
-                <button type="button" id="deck-mute" aria-pressed="false">Silencio</button>
+                  <button type="button" class="deck-transport deck-volume" id="deck-mute" aria-label="Silenciar música" title="Silenciar música" aria-pressed="false">
+                    <svg class="deck-icon--sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.2a5 5 0 0 1 0 7.6M18.5 5.8a8.3 8.3 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <svg class="deck-icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16.5 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
                 <input id="deck-position" type="range" min="0" max="1000" value="0" aria-label="Posición en la canción" disabled>
                 <p id="deck-status" class="deck-status" role="status"></p>
               </div>
@@ -292,22 +295,22 @@
                 </article>
 
                 <article class="back-page back-page--future" id="regalos" data-page data-hashes="#regalos" aria-labelledby="gifts-title" hidden>
-                  <div class="future-track__heading">
-                    <span class="future-track__number" aria-hidden="true">03</span>
-                    <div>
-                      <p class="back-page__kicker">Próximo capítulo · pista oculta</p>
+                  <div class="future-sleeve">
+                    <header>
+                      <p>Pista oculta</p>
                       <h3 id="gifts-title" tabindex="-1">Después del último acorde</h3>
+                      <p>El disco termina aquí. Nuestra historia seguirá sonando en un nuevo lugar.</p>
+                    </header>
+                    <div class="future-route" aria-label="De nuestra historia al próximo capítulo">
+                      <div><span>Ahora</span><strong>Nuestra historia</strong></div>
+                      <span class="future-route__line" aria-hidden="true"><i>J&amp;O</i></span>
+                      <div><span>Lo que sigue</span><strong>Próximo capítulo</strong></div>
                     </div>
-                  </div>
-                  <p class="back-page__lead">El disco termina aquí; nuestra historia seguirá sonando en un nuevo lugar.</p>
-                  <div class="future-track">
-                    <p class="future-track__liner">Queremos comenzar nuestra futura vida juntos sin revelar todavía el destino. Lo importante no es el mapa, sino seguir eligiendo el mismo camino.</p>
-                    <p class="gifts-copy__aside">Nuestras maletas tienen un límite de peso.<br>Nuestros sueños, no.</p>
-                    <div class="future-track__credits">
-                      <span>Con ustedes en esta fecha</span>
+                    <blockquote>Nuestras maletas tienen un límite de peso. Nuestros sueños, no.</blockquote>
+                    <footer>
                       <p>El mejor regalo será contar contigo. Si además deseas acompañarnos con un detalle, podrá ser en forma de lluvia de sobres.</p>
                       <small>Es completamente opcional. Compartiremos las opciones cuando estén definidas.</small>
-                    </div>
+                    </footer>
                   </div>
                 </article>
 

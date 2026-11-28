@@ -27,6 +27,9 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     range.setAttribute("aria-valuetext", `${Math.round(progress * 100)} % de la canción`);
     tray.toggleAttribute("data-playing", playing);
     mute.setAttribute("aria-pressed", String(audio.muted));
+    const muteLabel = audio.muted ? "Activar sonido" : "Silenciar música";
+    mute.setAttribute("aria-label", muteLabel);
+    mute.title = muteLabel;
     const playLabel = !enabled ? "Activar música" : !source ? "Desactivar música" : playing ? "Pausar" : "Reproducir";
     play.toggleAttribute("data-playing", playing);
     play.setAttribute("aria-label", playLabel);
