@@ -1,7 +1,7 @@
-import { resolveAccess } from "./vip-access.js?v=20261128-d02-3";
-import { renderBooklet } from "./vip-booklet.js?v=20261128-d02-3";
-import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-3";
-import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-3";
+import { resolveAccess } from "./vip-access.js?v=20261128-d02-5";
+import { renderLibreto } from "./vip-libreto.js?v=20261128-d02-5";
+import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-5";
+import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-5";
 
 const gate = document.getElementById("vip-gate");
 const booklet = document.getElementById("vip-booklet");
@@ -10,6 +10,26 @@ const input = document.getElementById("vip-page-code");
 const status = document.getElementById("vip-page-status");
 const exit = document.getElementById("vip-exit");
 const guide = document.getElementById("vip-guide");
+const indexToggle = document.getElementById("lb-index-toggle");
+const indexPanel = document.getElementById("lb-index");
+const prevButton = document.getElementById("lb-prev");
+const nextButton = document.getElementById("lb-next");
+const count = document.getElementById("lb-count");
+let libreto = null;
+let swipe = null;
+const closeIndex = () => { indexPanel.hidden = true; indexToggle.setAttribute("aria-expanded", "false"); };
+const onNavigate = ({ position, total, first, last, index }) => {
+  prevButton.disabled = first;
+  nextButton.disabled = last;
+  const shown = position.length === 2 ? `Páginas ${position[0]}–${position[1]}` : position[0] === 0 ? "Portada" : last ? "Contraportada" : `Página ${position[0]}`;
+  count.textContent = position.length === 1 && (first || last) ? shown : `${shown} de ${total - 2}`;
+  indexPanel.querySelectorAll("button").forEach(button => {
+    const entry = index[Number(button.dataset.entry)];
+    const next = index[Number(button.dataset.entry) + 1];
+    const here = position.some(p => p >= entry.at && (!next || p < next.at));
+    button.toggleAttribute("aria-current", here);
+  });
+};
 const playerRoot = document.getElementById("vip-player");
 
 const player = mountVipPlayer({
@@ -18,7 +38,7 @@ const player = mountVipPlayer({
   onChange: ({ id, playing }) => {
     for (const card of document.querySelectorAll("[data-track]")) {
       const current = card.dataset.track === id;
-      card.closest(".vip-track, .vip-bonus")?.toggleAttribute("data-current", current);
+      card.closest(".vip-track, .vip-bonus, .lb-track")?.toggleAttribute("data-current", current);
       card.toggleAttribute("data-playing", current && playing);
       card.setAttribute("aria-pressed", String(current && playing));
     }
@@ -31,14 +51,25 @@ document.addEventListener("click", event => {
 });
 
 const open = access => {
-  const shown = renderBooklet({ access });
+  libreto = renderLibreto({ access, onNavigate });
+  indexPanel.replaceChildren();
+  libreto.index.forEach((entry, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.entry = String(i);
+    button.textContent = entry.title;
+    indexPanel.append(button);
+  });
+  onNavigate({ position: libreto.visible(), total: libreto.count, first: true, last: false, index: libreto.index });
+  const shown = libreto.count;
   guide.textContent = access.scope === "master"
-    ? "Edición de prueba · acceso maestro. En la versión definitiva, cada código mostrará solamente la pista asignada a esa persona."
-    : "Estas son las pistas de tu participación en la celebración.";
+    ? "Edición completa · acceso maestro (prueba)"
+    : "Tu edición del libreto";
   gate.hidden = true;
   booklet.hidden = false;
   playerRoot.hidden = false;
   booklet.focus({ preventScroll: true });
+  closeIndex();
   scrollTo(0, 0);
   return shown;
 };
@@ -86,3 +117,33 @@ form.addEventListener("submit", async event => {
 });
 
 exit.addEventListener("click", close);
+
+prevButton.addEventListener("click", () => libreto?.previous());
+nextButton.addEventListener("click", () => libreto?.next());
+indexToggle.addEventListener("click", () => {
+  const open = indexPanel.hidden;
+  indexPanel.hidden = !open;
+  indexToggle.setAttribute("aria-expanded", String(open));
+  if (open) indexPanel.querySelector("button")?.focus();
+});
+indexPanel.addEventListener("click", event => {
+  const button = event.target.closest("button[data-entry]");
+  if (!button || !libreto) return;
+  libreto.go(libreto.index[Number(button.dataset.entry)].at);
+  closeIndex();
+  indexToggle.focus();
+});
+document.addEventListener("keydown", event => {
+  if (booklet.hidden || !libreto) return;
+  if (event.key === "Escape" && !indexPanel.hidden) { closeIndex(); indexToggle.focus(); return; }
+  if (event.target.closest("input, textarea, select")) return;
+  if (event.key === "ArrowRight") libreto.next();
+  if (event.key === "ArrowLeft") libreto.previous();
+});
+booklet.addEventListener("pointerdown", event => { if (event.pointerType === "touch" && event.target.closest(".lb-stage")) swipe = { x: event.clientX, y: event.clientY }; });
+booklet.addEventListener("pointerup", event => {
+  if (!swipe || !libreto) return;
+  const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? libreto.next() : libreto.previous();
+});

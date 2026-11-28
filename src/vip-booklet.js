@@ -1,4 +1,4 @@
-import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-3";
+import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-5";
 
 const pending = "Por confirmar";
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;

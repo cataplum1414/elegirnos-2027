@@ -51,3 +51,7 @@ Mientras el sello del sobre sigue cerrado suena el tema principal de *Interstell
 - `src/vip-booklet.js`, `src/vip-player.js`, `src/vip-page.js`: libreto, reproductor y orquestación.
 - `vip-audio/`: audio del disco. Los `.m4a` están fuera del repositorio hasta resolver los derechos (ver `vip-audio/README.md`).
 - Cada ficha muestra «Por confirmar» hasta que el servidor entregue invitado, dedicatoria, funciones, fecha, hora y lugar, instrucciones y estado.
+
+## Disco 02 · libreto de CD
+
+`club-de-fans.html` presenta el Backstage como un cancionero cuadrado (estilo libreto de CD de los años noventa): portada, notas de edición, Opening Track, lados A a E con portada propia, Hidden Track y contraportada con créditos. En escritorio se ven dos páginas enfrentadas con pliegue; en móvil, una página a la vez (botones, flechas del teclado o deslizar). Incluye índice y cierre, y la música sigue sonando al pasar páginas. Código: `src/vip-libreto.js` y `libreto.css`; el catálogo está en `src/data/vip-tracks.js`. Las fotografías son marcos «Foto por confirmar» hasta que haya imágenes autorizadas.

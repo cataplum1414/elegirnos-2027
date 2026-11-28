@@ -1,0 +1,258 @@
+/* Libreto del Disco 02 — cancionero cuadrado de CD (≈12×12 cm). Móvil: una página; escritorio: dos páginas con pliegue. */
+.lb-room {
+  --pg: min(94vw, calc(100dvh - 10.5rem), 40rem);
+  --u: calc(var(--pg) / 100);
+  --ink: #241a1d; --wine: #6a1731; --gold: #c9a56f; --paper: #f1e6d2; --blue: #1f3d78;
+  display: grid; gap: 0.7rem; justify-items: center; border: 0 !important; box-shadow: none !important; background: none;
+}
+@media (min-width: 900px) { .lb-room { --pg: min(calc((100vw - 3rem) / 2), calc(100dvh - 10.5rem), 38rem); } }
+.vip-page main:has(.lb-room:not([hidden])) { width: min(100% - 1rem, 90rem); }
+
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: min(100%, calc(var(--pg) * 2)); }
+.lb-bar__guide { flex: 1; margin: 0; color: #b9a99b; font: 600 0.8rem/1.2 var(--display, "Barlow Condensed"); letter-spacing: 0.1em; text-align: center; text-transform: uppercase; }
+.lb-btn { min-height: 2.5rem; border: 1px solid #8e7b82; border-radius: 0; padding: 0.4rem 0.9rem; color: #f4e8da; background: #231a20; font: 700 0.95rem/1 var(--display, "Barlow Condensed"); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.lb-btn:hover:not(:disabled) { border-color: var(--gold); color: #fff; }
+.lb-btn:disabled { opacity: 0.35; cursor: default; }
+.lb-btn:focus-visible, .lb-index button:focus-visible, .lb-play:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lb-index { position: fixed; z-index: 20; top: 4.2rem; left: max(0.5rem, calc(50% - 20rem)); display: grid; width: min(92vw, 24rem); max-height: calc(100dvh - 9rem); overflow: auto; border: 1px solid var(--gold); background: #17120f; box-shadow: 0 1rem 2.5rem #000a; }
+.lb-index[hidden] { display: none; }
+.lb-index button { border: 0; border-bottom: 1px solid #3a2f33; padding: 0.7rem 1rem; color: #f4e8da; background: none; font: 600 1.02rem/1.2 var(--serif, serif); text-align: left; cursor: pointer; }
+.lb-index button:hover, .lb-index button[aria-current] { color: #1b1410; background: var(--gold); }
+.lb-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: min(100%, calc(var(--pg) * 2)); }
+.lb-nav p { margin: 0; color: #cdbcc0; font: 600 0.9rem/1.2 var(--display, "Barlow Condensed"); letter-spacing: 0.1em; text-transform: uppercase; }
+.lb-stage { perspective: 2200px; }
+#vip-libreto { display: block; }
+
+/* Libro */
+.lb-book { position: relative; display: flex; filter: drop-shadow(0 1.2rem 1.6rem #000b); }
+.lb-slot { width: var(--pg); height: var(--pg); }
+.lb-slot--left, .lb-gutter { display: none; }
+.lb-book[data-mode="spread"] .lb-slot--left { display: block; }
+.lb-book[data-mode="spread"] .lb-gutter { position: absolute; z-index: 6; display: block; inset: 0 calc(50% - 0.12rem); width: 0.24rem; background: linear-gradient(90deg, #0004, #fff2, #0004); pointer-events: none; }
+.lb-page { position: relative; display: block; width: var(--pg); height: var(--pg); overflow: hidden; color: var(--ink); background: var(--paper); font: 400 calc(var(--u) * 3.6)/1.38 var(--serif, serif); isolation: isolate; }
+.lb-page[hidden] { display: none; }
+.lb-page::after { position: absolute; z-index: 5; inset: 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .15  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>"); mix-blend-mode: multiply; opacity: 0.38; content: ""; pointer-events: none; }
+/* sombra del pliegue */
+.lb-slot--left .lb-page::before, .lb-book[data-mode="spread"] .lb-slot--right .lb-page::before { position: absolute; z-index: 4; top: 0; bottom: 0; width: 14%; content: ""; pointer-events: none; }
+.lb-slot--left .lb-page::before { right: 0; background: linear-gradient(270deg, #0000004d, transparent); }
+.lb-book[data-mode="spread"] .lb-slot--right .lb-page::before { left: 0; background: linear-gradient(90deg, #0000004d, transparent); }
+.lb-book:not([data-mode="spread"]) .lb-page::before { position: absolute; z-index: 4; inset: 0 auto 0 0; width: 4%; background: linear-gradient(90deg, #0003, transparent); content: ""; pointer-events: none; }
+.lb-page > * { position: relative; z-index: 2; }
+.lb-page h1, .lb-page h2, .lb-page h3, .lb-page p, .lb-page ol, .lb-page dl, .lb-page dd, .lb-page figure { margin: 0; }
+.lb-page h1, .lb-page h2, .lb-page h3 { font-family: var(--display, "Barlow Condensed"); font-weight: 800; text-transform: uppercase; }
+.lb-folio { position: absolute !important; z-index: 3; bottom: calc(var(--u) * 3); left: calc(var(--u) * 5); font: 700 calc(var(--u) * 2.8)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.14em; opacity: 0.75; }
+.lb-slot--right .lb-folio { right: calc(var(--u) * 5); left: auto; }
+.lb-book:not([data-mode="spread"]) .lb-folio { right: calc(var(--u) * 5); left: auto; }
+.lb-hand { color: var(--blue); font-family: "Segoe Script", "Bradley Hand", "Noteworthy", "Source Serif 4", cursive; font-style: italic; font-weight: 500; transform: rotate(-1.4deg); }
+.lb-stamp { display: inline-block; border: calc(var(--u) * 0.5) solid currentColor; padding: calc(var(--u) * 1) calc(var(--u) * 2); color: var(--wine); font: 800 calc(var(--u) * 2.9)/1.1 var(--display, "Barlow Condensed"); letter-spacing: 0.14em; text-align: center; text-transform: uppercase; transform: rotate(-6deg); opacity: 0.88; }
+.lb-stamp--gold { color: var(--gold); }
+.lb-stamp--inv { color: #efd9a8; }
+
+/* Giro de página */
+.lb-slot--right .lb-page { transform-origin: left center; }
+.lb-slot--left .lb-page { transform-origin: right center; }
+.lb-book:not([data-mode="spread"]) .lb-page { transform-origin: left center; }
+@keyframes lb-next { from { transform: rotateY(-95deg); filter: brightness(0.6); } to { transform: none; filter: none; } }
+@keyframes lb-prev { from { transform: rotateY(95deg); filter: brightness(0.6); } to { transform: none; filter: none; } }
+.lb-page.is-turn-next { animation: lb-next 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.lb-page.is-turn-prev { animation: lb-prev 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .lb-page.is-turn-next, .lb-page.is-turn-prev { animation: none; } }
+
+/* Fotografías analógicas */
+.lb-photo { position: absolute !important; display: block; width: calc(var(--u) * 38); padding: calc(var(--u) * 1.8) calc(var(--u) * 1.8) calc(var(--u) * 5.5); background: #f7f0e1; box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2) #0006; transform: rotate(3deg); }
+.lb-photo__frame { display: grid; aspect-ratio: 1; place-items: center; overflow: hidden; background: #3a3036 repeating-linear-gradient(45deg, #ffffff10 0 calc(var(--u) * 0.6), transparent 0 calc(var(--u) * 1.4)); }
+.lb-photo__frame img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.55) contrast(1.08) saturate(0.8) brightness(0.95); }
+.lb-photo__empty { color: #cdb99c; font: 700 calc(var(--u) * 2.6)/1.2 var(--display, "Barlow Condensed"); letter-spacing: 0.12em; text-transform: uppercase; }
+.lb-photo figcaption { position: absolute; right: calc(var(--u) * 2); bottom: calc(var(--u) * 1.2); left: calc(var(--u) * 2); font-size: calc(var(--u) * 3); line-height: 1; }
+.lb-tape { position: absolute; z-index: 2; top: calc(var(--u) * -1.8); left: 50%; width: calc(var(--u) * 12); height: calc(var(--u) * 4.2); background: #e8d9a888; transform: translateX(-50%) rotate(-4deg); }
+.lb-photo--wide { width: calc(var(--u) * 90); padding-bottom: calc(var(--u) * 1.8); }
+.lb-photo--wide .lb-photo__frame { aspect-ratio: 16 / 7; }
+.lb-photo--wide figcaption { position: absolute; right: calc(var(--u) * 4); bottom: calc(var(--u) * 4); left: auto; width: auto; padding: 0 calc(var(--u) * 1.2); color: #fff0d6; background: #0008; transform: rotate(-2deg); }
+
+/* Pistas */
+.lb-track { display: grid; gap: calc(var(--u) * 1.2); }
+.lb-track__song { display: grid; grid-template-columns: auto 1fr auto; gap: calc(var(--u) * 2); align-items: center; }
+.lb-track__no { font: 800 calc(var(--u) * 8)/0.9 var(--display, "Barlow Condensed"); color: var(--wine); }
+.lb-track__song p { display: grid; margin: 0; min-width: 0; }
+.lb-track__song strong { font: 800 calc(var(--u) * 5.2)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: anywhere; }
+.lb-track__song small { margin-top: calc(var(--u) * 0.6); font: 600 calc(var(--u) * 3)/1.2 var(--serif, serif); font-style: italic; opacity: 0.85; }
+.lb-track .lb-play { position: relative; width: calc(var(--u) * 9); min-width: 2.75rem; height: calc(var(--u) * 9); min-height: 2.75rem; border: 0; border-radius: 50%; padding: 0; color: #fff1df; background: var(--wine); cursor: pointer; box-shadow: 0 calc(var(--u) * 0.5) 0 #0004; }
+.lb-play::before { position: absolute; inset: 0; margin: auto; width: 34%; height: 40%; background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); content: ""; }
+.lb-play[data-playing]::before { width: 34%; height: 38%; clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0); }
+.lb-play:hover { background: #8b1d41; }
+.lb-pass { display: grid; gap: calc(var(--u) * 0.8); border-top: calc(var(--u) * 0.35) dashed #6a173155; padding-top: calc(var(--u) * 1.4); }
+.lb-pass__role { font: 800 calc(var(--u) * 3)/1.1 var(--display, "Barlow Condensed"); letter-spacing: 0.14em; text-transform: uppercase; color: var(--wine); }
+.lb-pass__companion { font-size: calc(var(--u) * 3.1); line-height: 1.2; }
+.lb-pass__row { display: grid; grid-template-columns: 30% 1fr; gap: calc(var(--u) * 1.5); font-size: calc(var(--u) * 3.2); line-height: 1.25; }
+.lb-pass__row small { font: 700 calc(var(--u) * 2.6)/1.3 var(--display, "Barlow Condensed"); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+.lb-pass__empty { font-size: calc(var(--u) * 3.3); line-height: 1.25; }
+.lb-pass__todo { font: italic 400 calc(var(--u) * 2.9)/1.25 var(--serif, serif); opacity: 0.8; }
+.lb-track--flat .lb-play { background: var(--wine); }
+
+/* Portada del libreto: negro azabache, disco asomando y oro envejecido */
+.lb-page--front { color: #f4e8da; background: radial-gradient(circle at 80% 90%, #7a1d3c 0, #3b0e20 38%, #120d10 70%); }
+.lb-front__edition { position: absolute !important; top: calc(var(--u) * 6); left: calc(var(--u) * 7); font: 700 calc(var(--u) * 3)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.lb-front__disc { position: absolute !important; right: calc(var(--u) * -22); bottom: calc(var(--u) * -22); width: calc(var(--u) * 82); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #1a1316 0 7%, var(--gold) 7.4% 8.4%, #0c090b 9% 100%), repeating-radial-gradient(circle, #ffffff10 0 1px, transparent 1px 5px); background-blend-mode: normal; box-shadow: 0 0 0 calc(var(--u) * 0.8) #c9a56f55; animation: lb-spin 14s linear infinite; }
+.lb-front__disc::after { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent, #ffffff26 12%, transparent 25%, transparent 50%, #ffffff1a 62%, transparent 75%); content: ""; }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lb-front__disc { animation: none; } }
+.lb-page--front h1 { position: absolute; top: calc(var(--u) * 17); left: calc(var(--u) * 7); width: 78%; color: #fff0df; font-size: calc(var(--u) * 15); line-height: 0.88; letter-spacing: 0.005em; text-shadow: calc(var(--u) * 0.7) calc(var(--u) * 0.7) 0 var(--wine); }
+.lb-front__artists { position: absolute; top: calc(var(--u) * 61); left: calc(var(--u) * 7); font: 800 calc(var(--u) * 6)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.lb-front__album { position: absolute; top: calc(var(--u) * 70); left: calc(var(--u) * 7); font: italic 500 calc(var(--u) * 3.8)/1.1 var(--serif, serif); }
+.lb-page--front .lb-stamp { position: absolute; top: calc(var(--u) * 6); right: calc(var(--u) * 6); max-width: 34%; font-size: calc(var(--u) * 2.4); transform: rotate(5deg); }
+.lb-page--front .lb-front__edition { max-width: 54%; line-height: 1.25; }
+
+/* Notas del libreto */
+.lb-page--liner { padding: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 9) calc(var(--u) * 11); background: var(--paper) linear-gradient(90deg, transparent 0 calc(var(--u) * 7), #6a173133 calc(var(--u) * 7) calc(var(--u) * 7.4), transparent calc(var(--u) * 7.4)); }
+.lb-liner__kicker { margin-bottom: calc(var(--u) * 3) !important; font: 700 calc(var(--u) * 2.8)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.24em; text-transform: uppercase; color: var(--wine); }
+.lb-page--liner h2 { margin-bottom: calc(var(--u) * 4) !important; font-size: calc(var(--u) * 11.5); line-height: 0.92; }
+.lb-page--liner p + p { margin-top: calc(var(--u) * 2.4); }
+.lb-page--liner .lb-stamp { position: absolute; right: calc(var(--u) * 7); bottom: calc(var(--u) * 17); }
+.lb-liner__sign { position: absolute !important; right: calc(var(--u) * 8); bottom: calc(var(--u) * 9); font-size: calc(var(--u) * 5); }
+
+/* Opening Track */
+.lb-page--welcome { padding: calc(var(--u) * 5) calc(var(--u) * 5.5) calc(var(--u) * 6); color: #f4e8da; background: #1a1215; }
+.lb-page--welcome .lb-photo { position: relative !important; display: block; margin: calc(var(--u) * 0.8) 0 calc(var(--u) * 2.5); transform: rotate(-1.2deg); }
+.lb-welcome__label { font: 700 calc(var(--u) * 2.8)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.lb-page--welcome h2 { margin: calc(var(--u) * 0.8) 0 calc(var(--u) * 2) !important; font-size: calc(var(--u) * 9.4); line-height: 0.92; color: #fff0df; }
+.lb-page--welcome p { font-size: calc(var(--u) * 3.15); line-height: 1.3; }
+.lb-page--welcome p + p { margin-top: calc(var(--u) * 1.2); }
+.lb-page--welcome .lb-track { position: absolute !important; right: calc(var(--u) * 5.5); bottom: calc(var(--u) * 5); left: calc(var(--u) * 5.5); color: #f4e8da; }
+.lb-page--welcome .lb-track__no { color: var(--gold); font-size: calc(var(--u) * 6); }
+.lb-page--welcome .lb-track__song strong { font-size: calc(var(--u) * 4.6); }
+.lb-page--welcome .lb-pass { display: none; }
+.lb-page--welcome .lb-play { color: #1a1215; background: #f1e5d8; }
+
+/* Portadas de lado: cada una con su propia composición */
+.lb-side-cover { padding: calc(var(--u) * 7); }
+.lb-side-cover__label { position: relative; z-index: 3; font: 700 calc(var(--u) * 3.2)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.28em; text-transform: uppercase; }
+.lb-side-cover__letter { position: absolute !important; font: 800 calc(var(--u) * 100)/0.8 var(--display, "Barlow Condensed"); pointer-events: none; }
+.lb-side-cover h2 { position: absolute !important; font-size: calc(var(--u) * 11); line-height: 0.9; }
+.lb-side-cover__cat { position: absolute !important; font: italic 600 calc(var(--u) * 4)/1.1 var(--serif, serif); }
+.lb-side-cover__concept { position: absolute !important; font-size: calc(var(--u) * 3.3); line-height: 1.3; }
+/* A — borgoña con la A recortada */
+.lb-page--cover-a { color: #fff0df; background: linear-gradient(160deg, #7b1a3a, #4a0f26); }
+.lb-page--cover-a .lb-side-cover__letter { right: calc(var(--u) * -6); bottom: calc(var(--u) * -14); color: #ffffff12; -webkit-text-stroke: calc(var(--u) * 0.5) #ffffff40; }
+.lb-page--cover-a h2 { top: calc(var(--u) * 15); left: calc(var(--u) * 7); width: 70%; }
+.lb-page--cover-a .lb-side-cover__cat { top: calc(var(--u) * 51); left: calc(var(--u) * 7); color: var(--gold); }
+.lb-page--cover-a .lb-side-cover__concept { bottom: calc(var(--u) * 11); left: calc(var(--u) * 7); width: 58%; }
+/* B — negro con rayas doradas verticales */
+.lb-page--cover-b { color: #f4e8da; background: repeating-linear-gradient(90deg, #0f0b0d 0 calc(var(--u) * 8), #17110f calc(var(--u) * 8) calc(var(--u) * 16)); }
+.lb-page--cover-b::before { background: none !important; }
+.lb-page--cover-b .lb-side-cover__letter { top: calc(var(--u) * -8); right: calc(var(--u) * 3); color: var(--gold); opacity: 0.9; }
+.lb-page--cover-b h2 { bottom: calc(var(--u) * 29); left: calc(var(--u) * 7); width: 62%; font-size: calc(var(--u) * 10.5); text-shadow: 0 0 calc(var(--u) * 3) #000; }
+.lb-page--cover-b .lb-side-cover__cat { bottom: calc(var(--u) * 20); left: calc(var(--u) * 7); color: var(--gold); }
+.lb-page--cover-b .lb-side-cover__concept { bottom: calc(var(--u) * 8); left: calc(var(--u) * 7); width: 72%; background: #0f0b0dcc; padding: calc(var(--u) * 1.2); }
+/* C — marfil con marco burdeos y letra al centro */
+.lb-page--cover-c { color: var(--ink); background: var(--paper); }
+.lb-page--cover-c > .lb-side-cover__label { text-align: center; }
+.lb-page--cover-c::before { position: absolute !important; inset: calc(var(--u) * 3.5) !important; width: auto !important; border: calc(var(--u) * 0.9) double var(--wine); background: none !important; content: ""; }
+.lb-page--cover-c .lb-side-cover__letter { top: calc(var(--u) * 9); left: 0; right: 0; text-align: center; color: #6a173118; -webkit-text-stroke: calc(var(--u) * 0.6) var(--wine); font-size: calc(var(--u) * 82); }
+.lb-page--cover-c h2 { top: calc(var(--u) * 28); left: calc(var(--u) * 9); right: calc(var(--u) * 9); text-align: center; font-size: calc(var(--u) * 11.5); color: var(--wine); }
+.lb-page--cover-c .lb-side-cover__cat { bottom: calc(var(--u) * 27); left: 0; right: 0; text-align: center; }
+.lb-page--cover-c .lb-side-cover__concept { bottom: calc(var(--u) * 10); left: calc(var(--u) * 12); right: calc(var(--u) * 12); text-align: center; }
+/* D — grafito, diagonal dorada, título vertical */
+.lb-page--cover-d { color: #f4e8da; background: linear-gradient(115deg, #1c171a 0 58%, var(--gold) 58% 59.2%, #2b1520 59.2%); }
+.lb-page--cover-d .lb-side-cover__letter { right: calc(var(--u) * 5); bottom: calc(var(--u) * -10); color: #c9a56f26; }
+.lb-page--cover-d h2 { top: calc(var(--u) * 14); left: calc(var(--u) * 7); width: 50%; font-size: calc(var(--u) * 12.5); }
+.lb-page--cover-d .lb-side-cover__cat { top: calc(var(--u) * 58); left: calc(var(--u) * 7); width: 48%; color: var(--gold); }
+.lb-page--cover-d .lb-side-cover__concept { right: calc(var(--u) * 6); bottom: calc(var(--u) * 10); width: 38%; font-size: calc(var(--u) * 3.1); }
+/* E — amplificador: negro, rejilla y vúmetro rojo */
+.lb-page--cover-e { color: #fff0df; background: radial-gradient(circle at 50% 120%, #b02a2a, #2a0d12 55%, #0d090b 90%); }
+.lb-page--cover-e::before { position: absolute !important; inset: auto 0 0 0 !important; width: auto !important; height: 34%; background: repeating-linear-gradient(90deg, #000 0 calc(var(--u) * 1.4), #1b1215 calc(var(--u) * 1.4) calc(var(--u) * 2.8)) !important; opacity: 0.8; content: ""; }
+.lb-page--cover-e .lb-side-cover__letter { top: calc(var(--u) * -14); right: calc(var(--u) * 6); color: transparent; -webkit-text-stroke: calc(var(--u) * 0.8) var(--gold); }
+.lb-page--cover-e h2 { top: calc(var(--u) * 18); left: calc(var(--u) * 7); width: 70%; font-size: calc(var(--u) * 12.5); text-shadow: calc(var(--u) * 0.7) calc(var(--u) * 0.7) 0 #7a1d3c; }
+.lb-page--cover-e .lb-side-cover__cat { top: calc(var(--u) * 54); left: calc(var(--u) * 7); color: var(--gold); }
+.lb-page--cover-e .lb-side-cover__concept { display: none; }
+
+/* Páginas de pistas */
+.lb-page--tracks { display: grid; align-content: start; gap: calc(var(--u) * 4); padding: calc(var(--u) * 8) calc(var(--u) * 7) calc(var(--u) * 9); }
+.lb-tracks__cat { font: 700 calc(var(--u) * 2.8)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.24em; text-transform: uppercase; color: var(--wine); }
+.lb-page--tracks .lb-photo--small { right: calc(var(--u) * 5); bottom: calc(var(--u) * 4); width: calc(var(--u) * 24); padding-bottom: calc(var(--u) * 4.5); }
+.lb-page--tracks-a { background: #efe2cb; }
+.lb-page--tracks-b { background: #e9dcc3 linear-gradient(0deg, #6a17311f 0 calc(var(--u) * 5), transparent calc(var(--u) * 5)); }
+.lb-page--tracks-b .lb-track:nth-of-type(odd) { padding-left: calc(var(--u) * 6); }
+.lb-page--tracks-c { background: #f3e9d6; }
+.lb-page--tracks-c .lb-photo--small { left: calc(var(--u) * 5); right: auto; transform: rotate(-3deg); }
+.lb-page--tracks-d { background: #ecdfc6; }
+.lb-page--tracks-d .lb-tracks__note { font-size: calc(var(--u) * 3); line-height: 1.25; }
+.lb-page--tracks-e { align-content: center; gap: calc(var(--u) * 5); background: #14100f; color: #f4e8da; }
+.lb-page--tracks-e .lb-track__no { color: var(--gold); font-size: calc(var(--u) * 14); }
+.lb-page--tracks-e .lb-track__song strong { font-size: calc(var(--u) * 7.2); }
+.lb-page--tracks-e .lb-pass__role, .lb-page--tracks-e .lb-hand { color: var(--gold); }
+.lb-page--tracks-e .lb-play { color: #14100f; background: var(--gold); }
+
+/* Lado E: texto y funciones */
+.lb-page--e-intro { padding: calc(var(--u) * 9) calc(var(--u) * 8); background: #241517; color: #f4e8da; }
+.lb-e__subtitle { margin-bottom: calc(var(--u) * 2) !important; font: 800 calc(var(--u) * 7.4)/0.95 var(--display, "Barlow Condensed"); text-transform: uppercase; color: var(--gold); }
+.lb-e__motto { margin-bottom: calc(var(--u) * 5) !important; font: italic 600 calc(var(--u) * 4.2)/1.2 var(--serif, serif); }
+.lb-page--e-intro p + p { margin-top: calc(var(--u) * 2.5); }
+.lb-page--e-intro p:nth-of-type(5) { margin-top: calc(var(--u) * 4); font: 800 calc(var(--u) * 7)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.04em; text-transform: uppercase; color: #fff0df; }
+.lb-e__note { margin-top: calc(var(--u) * 4) !important; color: #e7c98f !important; }
+.lb-page--e-duties { padding: calc(var(--u) * 9) calc(var(--u) * 8); background: var(--paper); }
+.lb-page--e-duties h3 { margin-bottom: calc(var(--u) * 4); font-size: calc(var(--u) * 9); line-height: 0.95; color: var(--wine); }
+.lb-page--e-duties ol { display: grid; gap: calc(var(--u) * 2); padding: 0; list-style: none; counter-reset: d; }
+.lb-page--e-duties li { display: grid; grid-template-columns: calc(var(--u) * 9) 1fr; align-items: baseline; border-bottom: calc(var(--u) * 0.3) solid #6a173133; padding-bottom: calc(var(--u) * 1.4); counter-increment: d; font-size: calc(var(--u) * 3.6); line-height: 1.25; }
+.lb-page--e-duties li::before { content: counter(d, decimal-leading-zero); font: 800 calc(var(--u) * 5)/1 var(--display, "Barlow Condensed"); color: var(--wine); }
+.lb-page--e-duties .lb-hand { margin-top: calc(var(--u) * 3); font-size: calc(var(--u) * 3.1); }
+.lb-page--e-duties .lb-stamp { position: absolute; right: calc(var(--u) * 6); bottom: calc(var(--u) * 7); color: var(--wine); }
+
+/* Pista oculta */
+.lb-page--hidden-a { padding: calc(var(--u) * 8); color: #8ff0a8; background: #060b07 repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 4px); }
+.lb-lcd { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid #355a3f; padding: calc(var(--u) * 1.6) calc(var(--u) * 2.4); font: 600 calc(var(--u) * 3)/1 "Courier New", monospace; letter-spacing: 0.14em; text-shadow: 0 0 calc(var(--u) * 1.4) #46d77a99; background: #0b160e; }
+.lb-page--hidden-a h2 { margin-top: calc(var(--u) * 22) !important; font-size: calc(var(--u) * 15); line-height: 0.9; color: #e9ffee; text-shadow: 0 0 calc(var(--u) * 2.4) #46d77a77; }
+.lb-hidden__cat { margin-top: calc(var(--u) * 4) !important; font: italic 600 calc(var(--u) * 4)/1.1 var(--serif, serif); }
+.lb-page--hidden-a .lb-stamp { position: absolute; right: calc(var(--u) * 7); bottom: calc(var(--u) * 9); color: #8ff0a8; }
+.lb-page--hidden-b { padding: calc(var(--u) * 10) calc(var(--u) * 8); color: #f4e8da; background: #130d10; }
+.lb-hidden__msg { display: grid; gap: calc(var(--u) * 3); font-size: calc(var(--u) * 4.4); line-height: 1.3; }
+.lb-hidden__msg p:nth-child(3) { font-weight: 700; color: var(--gold); }
+.lb-hidden__msg .lb-hand { color: #8fb4ff; font-size: calc(var(--u) * 4); }
+.lb-page--hidden-b .lb-track { position: absolute !important; right: calc(var(--u) * 8); bottom: calc(var(--u) * 9); left: calc(var(--u) * 8); }
+.lb-page--hidden-b .lb-track__no { color: var(--gold); }
+.lb-page--hidden-b .lb-pass { display: none; }
+.lb-page--hidden-b .lb-play { color: #130d10; background: #f1e5d8; }
+
+/* Contraportada */
+.lb-page--back { padding: calc(var(--u) * 9) calc(var(--u) * 8); color: #f4e8da; background: linear-gradient(180deg, #1a1215, #0e0a0c); }
+.lb-page--back h2 { margin-bottom: calc(var(--u) * 5) !important; font-size: calc(var(--u) * 10); line-height: 0.92; color: var(--gold); }
+.lb-credits { display: grid; gap: calc(var(--u) * 1.8); }
+.lb-credits dt { font: 700 calc(var(--u) * 2.7)/1 var(--display, "Barlow Condensed"); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+.lb-credits dd { font-size: calc(var(--u) * 3.8); }
+.lb-back__thanks { margin-top: calc(var(--u) * 6) !important; color: #8fb4ff; font-size: calc(var(--u) * 4.4); }
+.lb-back__legal { position: absolute !important; right: calc(var(--u) * 8); bottom: calc(var(--u) * 20); left: calc(var(--u) * 8); font-size: calc(var(--u) * 2.7); line-height: 1.3; opacity: 0.7; }
+.lb-barcode { position: absolute !important; right: calc(var(--u) * 8); bottom: calc(var(--u) * 7); width: calc(var(--u) * 34); height: calc(var(--u) * 9); background: repeating-linear-gradient(90deg, #f4e8da 0 calc(var(--u) * 0.5), transparent calc(var(--u) * 0.5) calc(var(--u) * 1.1), #f4e8da calc(var(--u) * 1.1) calc(var(--u) * 2.1), transparent calc(var(--u) * 2.1) calc(var(--u) * 2.6)); opacity: 0.8; }
+
+/* Ajustes de composición */
+.lb-nav p { white-space: nowrap; text-align: center; }
+.lb-page--welcome .lb-photo--wide .lb-photo__frame { aspect-ratio: 16 / 4.6; }
+.lb-page--welcome h2 { font-size: calc(var(--u) * 8); }
+.lb-page--welcome p { font-size: calc(var(--u) * 3); }
+.lb-page--liner h2 { font-size: calc(var(--u) * 10.5); }
+.lb-page--liner p { font-size: calc(var(--u) * 3.4); line-height: 1.32; }
+.lb-page--liner .lb-stamp { right: calc(var(--u) * 6); bottom: calc(var(--u) * 15); font-size: calc(var(--u) * 2.4); }
+.lb-page--tracks .lb-photo--small { width: calc(var(--u) * 20); padding-bottom: calc(var(--u) * 4); right: calc(var(--u) * 5); bottom: calc(var(--u) * 4); }
+.lb-page--tracks-c .lb-photo--small { left: calc(var(--u) * 5); }
+.lb-pass__empty { font-size: calc(var(--u) * 3.1); }
+.lb-page--tracks { gap: calc(var(--u) * 3.2); }
+.lb-page--cover-c .lb-side-cover__letter { color: #6a17310c; -webkit-text-stroke: calc(var(--u) * 0.35) #6a173155; }
+.lb-page--cover-d h2 { width: 66%; font-size: calc(var(--u) * 11); }
+.lb-page--cover-d .lb-side-cover__cat { top: calc(var(--u) * 48); width: 55%; }
+.lb-page--cover-b h2 { bottom: calc(var(--u) * 35); }
+.lb-page--cover-b .lb-side-cover__cat { bottom: calc(var(--u) * 29); }
+.lb-page--cover-b .lb-side-cover__concept { bottom: calc(var(--u) * 8); width: 74%; }
+.lb-page--e-intro { padding: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 6); }
+.lb-page--e-intro p { font-size: calc(var(--u) * 3.3); line-height: 1.3; }
+.lb-e__subtitle { font-size: calc(var(--u) * 6.8); }
+.lb-page--e-duties { padding: calc(var(--u) * 7) calc(var(--u) * 8); }
+.lb-page--e-duties h3 { font-size: calc(var(--u) * 8); margin-bottom: calc(var(--u) * 3); }
+.lb-page--e-duties ol { gap: calc(var(--u) * 1.2); }
+.lb-page--e-duties li { font-size: calc(var(--u) * 3.3); padding-bottom: calc(var(--u) * 1); }
+.lb-page--e-duties .lb-hand { margin-top: calc(var(--u) * 2); font-size: calc(var(--u) * 2.8); }
+.lb-page--e-duties .lb-stamp { top: calc(var(--u) * 6); right: calc(var(--u) * 5); bottom: auto; font-size: calc(var(--u) * 2.2); }
+.lb-page--tracks-d .lb-tracks__note { font-size: calc(var(--u) * 2.8); }
+.lb-page--back h2 { font-size: calc(var(--u) * 9); margin-bottom: calc(var(--u) * 4) !important; }
+.lb-back__thanks { margin-top: calc(var(--u) * 4) !important; font-size: calc(var(--u) * 4); }
+.lb-back__legal { bottom: calc(var(--u) * 19); font-size: calc(var(--u) * 2.5); }
+.lb-barcode { bottom: calc(var(--u) * 6); }
+.lb-page--e-duties .lb-hand { width: 56%; }
+.lb-page--e-duties .lb-stamp { top: auto; bottom: calc(var(--u) * 6); right: calc(var(--u) * 6); max-width: 34%; font-size: calc(var(--u) * 2.4); }

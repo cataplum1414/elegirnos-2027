@@ -8,7 +8,8 @@
     <title>Disco 02 · Backstage VIP | Los muchachos se nos casan</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css?v=20261128-17">
-    <link rel="stylesheet" href="./club-de-fans.css?v=20261128-d02-3">
+    <link rel="stylesheet" href="./club-de-fans.css?v=20261128-d02-5">
+    <link rel="stylesheet" href="./libreto.css?v=20261128-d02-5">
     <script type="module" src="./src/vip-page.js?v=20261128-d02-3"></script>
   </head>
   <body class="vip-page">
@@ -28,26 +29,20 @@
         <a href="./">Volver a la invitación</a>
       </section>
 
-      <section class="vip-booklet" id="vip-booklet" aria-labelledby="vip-booklet-title" tabindex="-1" hidden>
-        <header class="vip-booklet__cover">
-          <div class="vip-disc" aria-hidden="true"><span>02</span></div>
-          <div class="vip-booklet__title">
-            <p>Disco 02 · Backstage VIP</p>
-            <h1 id="vip-booklet-title">El libreto secreto de la banda</h1>
-            <p>Los muchachos se nos casan · Jeisson &amp; Ornella · 2027</p>
-          </div>
-          <button type="button" id="vip-exit">Cerrar backstage</button>
-        </header>
-        <p class="vip-booklet__guide" id="vip-guide">Edición de prueba · acceso maestro. En la versión definitiva, cada código mostrará solamente la pista asignada a esa persona.</p>
-
-        <div id="vip-sides"></div>
-
-        <section class="vip-bonus" id="vip-bonus" aria-labelledby="vip-bonus-title"></section>
-
-        <footer>
-          <p>Prototipo sin información privada. El acceso definitivo se validará en el servidor.</p>
-          <a href="./">Volver a la invitación</a>
-        </footer>
+      <section class="vip-booklet lb-room" id="vip-booklet" aria-labelledby="vip-booklet-title" tabindex="-1" hidden>
+        <h1 class="vip-sr" id="vip-booklet-title">El libreto secreto de la banda</h1>
+        <div class="lb-bar">
+          <button type="button" class="lb-btn" id="lb-index-toggle" aria-expanded="false" aria-controls="lb-index">Índice</button>
+          <p class="lb-bar__guide" id="vip-guide"></p>
+          <button type="button" class="lb-btn" id="vip-exit">Cerrar libreto</button>
+        </div>
+        <nav class="lb-index" id="lb-index" aria-label="Índice del libreto" hidden></nav>
+        <div class="lb-stage"><div id="vip-libreto"></div></div>
+        <div class="lb-nav">
+          <button type="button" class="lb-btn lb-btn--turn" id="lb-prev" aria-label="Página anterior">← Anterior</button>
+          <p id="lb-count" role="status" aria-live="polite"></p>
+          <button type="button" class="lb-btn lb-btn--turn" id="lb-next" aria-label="Página siguiente">Siguiente →</button>
+        </div>
       </section>
     </main>
 
