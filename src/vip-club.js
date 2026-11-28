@@ -1,12 +1,6 @@
-const testCodeHash = "734a0b9d15f24e7bd0517eea2d5744163e0d79829e3ad07dea1240ea832573e1";
+import { validateVipCode } from "./vip-access.js?v=20261128-d02-1";
 
-const hash = async value => {
-  const bytes = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
-};
-
-export const validateVipCode = async value => await hash(value.trim().toUpperCase()) === testCodeHash;
+export { validateVipCode };
 
 export const mountVipClub = () => {
   const form = document.getElementById("vip-form");

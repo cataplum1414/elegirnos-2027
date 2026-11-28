@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#171419">
     <meta name="robots" content="noindex, nofollow">
-    <title>Backstage VIP | Los muchachos se les casan</title>
+    <title>Disco 02 · Backstage VIP | Los muchachos se nos casan</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="stylesheet" href="./styles.css?v=20261128-10">
-    <link rel="stylesheet" href="./club-de-fans.css?v=20261128-10">
-    <script type="module" src="./src/vip-page.js?v=20261128-10"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261128-17">
+    <link rel="stylesheet" href="./club-de-fans.css?v=20261128-d02-1">
+    <script type="module" src="./src/vip-page.js?v=20261128-d02-1"></script>
   </head>
   <body class="vip-page">
     <main>
       <section class="vip-gate" id="vip-gate" aria-labelledby="vip-gate-title">
         <p>Jeisson &amp; Ornella presentan</p>
-        <h1 id="vip-gate-title">Backstage del Club de Fans</h1>
-        <p>Esta edición especial solo se abre con el código incluido en tu invitación.</p>
+        <h1 id="vip-gate-title">Disco 02 · Backstage VIP</h1>
+        <p>Esta edición limitada solo se abre con el código incluido en tu invitación.</p>
         <form id="vip-page-form" novalidate>
           <label for="vip-page-code">Código VIP</label>
           <div>
@@ -28,34 +28,21 @@
         <a href="./">Volver a la invitación</a>
       </section>
 
-      <section class="vip-booklet" id="vip-booklet" aria-labelledby="vip-booklet-title" hidden>
+      <section class="vip-booklet" id="vip-booklet" aria-labelledby="vip-booklet-title" tabindex="-1" hidden>
         <header class="vip-booklet__cover">
-          <div>
-            <p>Edición de prueba · acceso maestro</p>
+          <div class="vip-disc" aria-hidden="true"><span>02</span></div>
+          <div class="vip-booklet__title">
+            <p>Disco 02 · Backstage VIP</p>
             <h1 id="vip-booklet-title">El libreto secreto de la banda</h1>
-            <p>Los muchachos se les casan · Jeisson &amp; Ornella · 2027</p>
+            <p>Los muchachos se nos casan · Jeisson &amp; Ornella · 2027</p>
           </div>
           <button type="button" id="vip-exit">Cerrar backstage</button>
         </header>
-        <p class="vip-booklet__guide">En la versión definitiva, cada código mostrará solamente la pista asignada a esa persona.</p>
+        <p class="vip-booklet__guide" id="vip-guide">Edición de prueba · acceso maestro. En la versión definitiva, cada código mostrará solamente la pista asignada a esa persona.</p>
 
-        <section class="vip-side" aria-labelledby="vip-side-a">
-          <header><span>Lado A</span><h2 id="vip-side-a">Las despedidas</h2></header>
-          <article><span>A1</span><div><h3>Despedida de Ornella</h3><p>Fecha, lugar y plan por confirmar.</p></div><strong>Pendiente</strong></article>
-          <article><span>A2</span><div><h3>Despedida de Jeisson</h3><p>Fecha, lugar y plan por confirmar.</p></div><strong>Pendiente</strong></article>
-        </section>
+        <div id="vip-sides"></div>
 
-        <section class="vip-side" aria-labelledby="vip-side-b">
-          <header><span>Lado B</span><h2 id="vip-side-b">El cortejo</h2></header>
-          <article><span>B1</span><div><h3>Damas de honor</h3><p>Funciones e instrucciones por confirmar.</p></div><strong>Pendiente</strong></article>
-          <article><span>B2</span><div><h3>Caballeros de honor</h3><p>Funciones e instrucciones por confirmar.</p></div><strong>Pendiente</strong></article>
-        </section>
-
-        <section class="vip-side" aria-labelledby="vip-side-c">
-          <header><span>Lado C</span><h2 id="vip-side-c">La entrada al escenario</h2></header>
-          <article><span>C1</span><div><h3>Entrada de Jeisson</h3><p>Su mamá lo acompañará al altar.</p></div><strong>Asignado</strong></article>
-          <article><span>C2</span><div><h3>Entrada de Ornella</h3><p>La acompañará su papá o, si él no puede, su mamá.</p></div><strong>Por definir</strong></article>
-        </section>
+        <section class="vip-bonus" id="vip-bonus" aria-labelledby="vip-bonus-title"></section>
 
         <footer>
           <p>Prototipo sin información privada. El acceso definitivo se validará en el servidor.</p>
@@ -63,5 +50,29 @@
         </footer>
       </section>
     </main>
+
+    <aside class="vip-player" id="vip-player" aria-label="Reproductor del Disco 02" hidden>
+      <div class="vip-player__now">
+        <span class="vip-player__code" data-vip-code>—</span>
+        <p><strong data-vip-title>Elige una pista</strong><small data-vip-artist>Toca una canción del libreto para escucharla.</small></p>
+      </div>
+      <div class="vip-player__controls" role="group" aria-label="Controles de reproducción">
+        <button type="button" data-vip-previous aria-label="Pista anterior"><span aria-hidden="true">|◀</span></button>
+        <button type="button" class="vip-player__play" data-vip-play aria-label="Reproducir" aria-pressed="false">
+          <svg class="vip-icon vip-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5z"/></svg>
+          <svg class="vip-icon vip-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/></svg>
+        </button>
+        <button type="button" data-vip-next aria-label="Siguiente pista"><span aria-hidden="true">▶|</span></button>
+      </div>
+      <div class="vip-player__timeline">
+        <input type="range" min="0" max="1000" value="0" data-vip-seek aria-label="Posición en la pista" disabled>
+        <span data-vip-time>0:00 / 0:00</span>
+      </div>
+      <div class="vip-player__sound">
+        <button type="button" data-vip-mute aria-label="Silenciar" aria-pressed="false"><span aria-hidden="true">♪</span></button>
+        <label data-vip-volume><span class="vip-sr">Volumen</span><input type="range" min="0" max="1" step="0.05" value="1"></label>
+      </div>
+      <p class="vip-player__status" data-vip-status role="status"></p>
+    </aside>
   </body>
 </html>
