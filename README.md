@@ -41,3 +41,13 @@ La portada y el arte del cancionero se sirven desde `assets/`. La fotografía de
 ## Música de la zona del sobre
 
 Mientras el sello del sobre sigue cerrado suena el tema principal de *Interstellar* (Hans Zimmer) desde el segundo 20 (`experience/interestelar-tema-principal.m4a`). Es una grabación con derechos de terceros; su uso en esta invitación lo autorizó el propietario del proyecto para uso privado y sin fines comerciales. Al romper el sello se detiene y empieza «Chapinero nos encontró» desde 0:00.
+
+## Disco 02 — Backstage VIP
+
+`club-de-fans.html` es «El libreto secreto de la banda»: cuatro lados (despedidas, cortejo, padrinos y entrada al escenario) más una pista oculta, con un reproductor fijo (reproducir, pausa, anterior, siguiente, progreso, volumen y silencio) que mantiene una sola reproducción a la vez y se detiene al cerrar el backstage.
+
+- `src/data/vip-tracks.js`: catálogo público (lados, pistas, canciones). No contiene datos personales.
+- `src/vip-access.js`: capa de acceso. **Es un prototipo**: el acceso maestro de pruebas se comprueba en el navegador y no es autenticación. Documenta el contrato para validar el código en el servidor (`accessEndpoint`), que devolverá solo las pistas y fichas de cada persona.
+- `src/vip-booklet.js`, `src/vip-player.js`, `src/vip-page.js`: libreto, reproductor y orquestación.
+- `vip-audio/`: audio del disco. Los `.m4a` están fuera del repositorio hasta resolver los derechos (ver `vip-audio/README.md`).
+- Cada ficha muestra «Por confirmar» hasta que el servidor entregue invitado, dedicatoria, funciones, fecha, hora y lugar, instrucciones y estado.
