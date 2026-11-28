@@ -1,7 +1,7 @@
-import { resolveAccess } from "./vip-access.js?v=20261128-d02-6";
-import { renderLibreto } from "./vip-libreto.js?v=20261128-d02-6";
-import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-6";
-import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-6";
+import { resolveAccess } from "./vip-access.js?v=20261128-d02-7";
+import { renderLibreto } from "./vip-libreto.js?v=20261128-d02-7";
+import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-7";
+import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-7";
 
 const gate = document.getElementById("vip-gate");
 const booklet = document.getElementById("vip-booklet");
@@ -75,6 +75,8 @@ const open = access => {
   booklet.focus({ preventScroll: true });
   closeIndex();
   scrollTo(0, 0);
+  // Bienvenida musical común: arranca sola al abrir el libreto (el código enviado cuenta como gesto del usuario).
+  try { Promise.resolve(player.toggle("w0")).catch(() => {}); } catch { /* el navegador puede exigir un toque */ }
   return shown;
 };
 
