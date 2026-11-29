@@ -34,12 +34,16 @@
 .chapter-card.is-entering-back { animation-name: lb1-turn-back; transform-origin: right center; }
 @keyframes lb1-turn { from { transform: perspective(2200px) rotateY(-30deg); filter: brightness(0.6); } to { transform: none; filter: none; } }
 @keyframes lb1-turn-back { from { transform: perspective(2200px) rotateY(30deg); filter: brightness(0.6); } to { transform: none; filter: none; } }
-.page-turn-sheet { position: absolute; z-index: 18; inset: 0; pointer-events: none; backface-visibility: hidden; will-change: transform, filter, opacity; }
-.page-turn-sheet::after { position: absolute; z-index: 30; inset: 0; background: linear-gradient(90deg, transparent 0 54%, #fff8 70%, #2a101c99 91%, #090609 100%); box-shadow: inset -1rem 0 1.4rem #0007; content: ""; pointer-events: none; }
-.page-turn-sheet.is-turning-next { transform-origin: left center; animation: lb1-sheet-next 1.15s cubic-bezier(.32,.04,.16,1) both; }
-.page-turn-sheet.is-turning-back { transform-origin: right center; animation: lb1-sheet-back 1.15s cubic-bezier(.32,.04,.16,1) both; }
-@keyframes lb1-sheet-next { 0% { transform: perspective(2200px) rotateY(0); filter: brightness(1); opacity: 1; } 48% { filter: brightness(.62); } 100% { transform: perspective(2200px) rotateY(-112deg); filter: brightness(.38); opacity: 0; } }
-@keyframes lb1-sheet-back { 0% { transform: perspective(2200px) rotateY(0); filter: brightness(1); opacity: 1; } 48% { filter: brightness(.62); } 100% { transform: perspective(2200px) rotateY(112deg); filter: brightness(.38); opacity: 0; } }
+.chapters > .page-turn-sheet { position: absolute; z-index: 18; inset: 0; overflow: hidden; pointer-events: none; will-change: clip-path, filter, opacity; }
+.page-turn-sheet::after { position: absolute; z-index: 30; top: 0; bottom: 0; width: 14%; background: linear-gradient(90deg, #160b10dd, #fff8 48%, #2a101cbb 78%, transparent); box-shadow: 0 0 1.2rem #0009; content: ""; pointer-events: none; }
+.page-turn-sheet.is-turning-next { animation: lb1-sheet-next 1.15s cubic-bezier(.32,.04,.16,1) both; }
+.page-turn-sheet.is-turning-next::after { animation: lb1-fold-next 1.15s cubic-bezier(.32,.04,.16,1) both; }
+.page-turn-sheet.is-turning-back { animation: lb1-sheet-back 1.15s cubic-bezier(.32,.04,.16,1) both; }
+.page-turn-sheet.is-turning-back::after { animation: lb1-fold-back 1.15s cubic-bezier(.32,.04,.16,1) both; }
+@keyframes lb1-sheet-next { 0% { clip-path: inset(0); filter: brightness(1); opacity: 1; } 72% { filter: brightness(.76); opacity: 1; } 100% { clip-path: inset(0 100% 0 0); filter: brightness(.58); opacity: 0; } }
+@keyframes lb1-sheet-back { 0% { clip-path: inset(0); filter: brightness(1); opacity: 1; } 72% { filter: brightness(.76); opacity: 1; } 100% { clip-path: inset(0 0 0 100%); filter: brightness(.58); opacity: 0; } }
+@keyframes lb1-fold-next { from { left: 86%; } to { left: -7%; } }
+@keyframes lb1-fold-back { from { left: 0; transform: scaleX(-1); } to { left: 93%; transform: scaleX(-1); } }
 
 /* Página de texto (derecha en escritorio) */
 .chapter-story { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; align-content: start; gap: calc(var(--u) * 1.4); min-width: 0; height: 100%; overflow: hidden; padding: calc(var(--u) * 9) calc(var(--u) * 8) calc(var(--u) * 8); color: inherit; background: var(--grain), linear-gradient(90deg, #0004 0, transparent 11%), var(--ch); background-blend-mode: multiply, normal, normal; isolation: isolate; }

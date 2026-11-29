@@ -150,12 +150,13 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
       setTimeout(() => {
         if (!sheet.isConnected || (sheet.getAnimations()[0]?.currentTime ?? 1) !== 0) return;
         sheet.style.animation = "none";
-        const direction = backwards ? 1 : -1;
         const started = performance.now();
         const timer = setInterval(() => {
           const progress = Math.min(1, (performance.now() - started) / 1040);
           const eased = 1 - Math.pow(1 - progress, 3);
-          sheet.style.transform = `perspective(2200px) rotateY(${direction * 112 * eased}deg)`;
+          sheet.style.clipPath = backwards
+            ? `inset(0 0 0 ${eased * 100}%)`
+            : `inset(0 ${eased * 100}% 0 0)`;
           sheet.style.filter = `brightness(${1 - eased * 0.62})`;
           sheet.style.opacity = String(1 - Math.max(0, progress - 0.72) / 0.28);
           if (progress === 1) { clearInterval(timer); removeSheet(); }
