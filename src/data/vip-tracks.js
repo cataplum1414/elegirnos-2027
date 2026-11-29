@@ -44,7 +44,7 @@ export const vipSides = [
     concept: "Un homenaje a nuestras familias y a quienes nos acompañarán hasta el altar.",
     note: "Las canciones corresponden a la experiencia digital. Su utilización durante la ceremonia está pendiente de confirmación.",
     tracks: [
-      { id: "d1", code: "D1", role: "Entrada de Jeisson", companion: "Acompañante: su mamá", song: "Mama, I'm Coming Home", artist: "Ozzy Osbourne", src: audio("d1-mama-im-coming-home.m4a"), duration: 251 },
+      { id: "d1", code: "D1", role: "Entrada de Jeisson", companion: "Acompañante: su mamá", song: "Simple Man", artist: "Lynyrd Skynyrd", src: audio("d1-simple-man.m4a"), duration: 350 },
       { id: "d2", code: "D2", role: "Entrada de Ornella", companion: "Acompañante: su papá o, en caso de que no pueda, su mamá", song: "What a Wonderful World", artist: "Louis Armstrong", src: audio("d2-what-a-wonderful-world.m4a"), duration: 139 }
     ]
   },

@@ -85,11 +85,13 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     requestAnimationFrame(step);
   });
 
-  const loadSelected = async () => {
+  const loadSelected = () => {
     const token = ++loadToken;
-    if (playing && !audio.paused && !intro && !audio.muted) await ramp(0, 260);
-    if (token !== loadToken) return;
+    // Cambiar la fuente dentro del mismo gesto conserva la autorización de
+    // reproducción de Safari. Esperar un fundido antes de play() la perdía.
+    rampToken++;
     pause();
+    if (token !== loadToken) return;
     if (bookOpen && enabled && source) audio.volume = 0;
     else { rampToken++; audio.volume = 1; }
     if (bookOpen && source) audio.src = source;

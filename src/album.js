@@ -132,7 +132,37 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
   const activate = (requestedIndex, { updateHash = false, animate = true } = {}) => {
     const nextIndex = Math.max(0, Math.min(chapters.length - 1, requestedIndex));
     if (nextIndex === activeIndex || nextIndex > furthestIndex + 1) return;
+    const previousIndex = activeIndex;
     const backwards = nextIndex < activeIndex;
+
+    if (animate && previousIndex >= 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      container.querySelector(".page-turn-sheet")?.remove();
+      const sheet = cards[previousIndex].cloneNode(true);
+      sheet.className = "chapter-card page-turn-sheet";
+      sheet.hidden = false;
+      sheet.setAttribute("aria-hidden", "true");
+      sheet.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+      container.append(sheet);
+      void sheet.offsetWidth;
+      sheet.classList.add(backwards ? "is-turning-back" : "is-turning-next");
+      const removeSheet = () => sheet.remove();
+      sheet.addEventListener("animationend", removeSheet, { once: true });
+      setTimeout(() => {
+        if (!sheet.isConnected || (sheet.getAnimations()[0]?.currentTime ?? 1) !== 0) return;
+        sheet.style.animation = "none";
+        const direction = backwards ? 1 : -1;
+        const started = performance.now();
+        const timer = setInterval(() => {
+          const progress = Math.min(1, (performance.now() - started) / 670);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          sheet.style.transform = `perspective(2200px) rotateY(${direction * 112 * eased}deg)`;
+          sheet.style.filter = `brightness(${1 - eased * 0.62})`;
+          sheet.style.opacity = String(1 - Math.max(0, progress - 0.72) / 0.28);
+          if (progress === 1) { clearInterval(timer); removeSheet(); }
+        }, 16);
+      }, 80);
+    }
+
     activeIndex = nextIndex;
     furthestIndex = Math.max(furthestIndex, activeIndex);
 
@@ -142,7 +172,7 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
     });
 
     const activeCard = cards[activeIndex];
-    if (animate) {
+    if (animate && previousIndex < 0) {
       activeCard.classList.add("is-entering");
       activeCard.classList.toggle("is-entering-back", backwards);
     }

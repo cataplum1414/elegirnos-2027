@@ -1,7 +1,7 @@
-import { resolveAccess } from "./vip-access.js?v=20261128-d02-7";
-import { renderLibreto } from "./vip-libreto.js?v=20261128-d02-7";
-import { mountVipPlayer } from "./vip-player.js?v=20261128-d02-7";
-import { allVipTracks } from "./data/vip-tracks.js?v=20261128-d02-7";
+import { resolveAccess } from "./vip-access.js?v=20261129-d02-8";
+import { renderLibreto } from "./vip-libreto.js?v=20261129-d02-8";
+import { mountVipPlayer } from "./vip-player.js?v=20261129-d02-8";
+import { allVipTracks } from "./data/vip-tracks.js?v=20261129-d02-8";
 
 const gate = document.getElementById("vip-gate");
 const booklet = document.getElementById("vip-booklet");
@@ -29,6 +29,8 @@ const onNavigate = ({ position, total, first, last, index }) => {
     const here = position.some(p => p >= entry.at && (!next || p < next.at));
     button.toggleAttribute("aria-current", here);
   });
+  const pageTrack = document.querySelector(".lb-page:not([hidden]) [data-track]");
+  if (pageTrack) player.select(pageTrack.dataset.track, { autoplay: true });
 };
 const playerRoot = document.getElementById("vip-player");
 

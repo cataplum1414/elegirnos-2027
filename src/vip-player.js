@@ -72,6 +72,11 @@ export const mountVipPlayer = ({ root, tracks, onChange = () => {} }) => {
   const load = (id, { autoplay = false } = {}) => {
     const index = tracks.findIndex(item => item.id === id);
     if (index < 0) return;
+    if (active === index && audio.getAttribute("src")) {
+      if (autoplay && audio.paused) void start();
+      else render();
+      return;
+    }
     active = index;
     audio.src = new URL(tracks[index].src, document.baseURI).href;
     audio.load();

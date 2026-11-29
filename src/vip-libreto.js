@@ -1,6 +1,6 @@
 // Libreto de CD del Disco 02: páginas cuadradas, pliegue central, portada y contraportada propias.
 // Móvil: una página a la vez. Escritorio: dos páginas enfrentadas. Cero scroll vertical dentro de las páginas.
-import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261128-d02-7";
+import { profileFields, vipBonus, vipSides } from "./data/vip-tracks.js?v=20261129-d02-8";
 
 const pending = "Por confirmar";
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
