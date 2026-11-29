@@ -6,6 +6,7 @@ const atlasFiles = {
   couple: "libreto-encuentros.webp",
   dance: "libreto-baile.webp",
   gestures: "libreto-gestos.webp",
+  luggage: "libreto-pasos-en-pareja.webp",
   kissChase: "libreto-besos-huida-v2.png",
   ...personalAtlases,
   ...interludeAtlases
@@ -30,6 +31,7 @@ const walk = [
   [[129, 19, 422, 497, 276], [146, 17, 348, 496, 251], [72, 18, 381, 495, 225]],
   [[128, 14, 433, 493, 284], [120, 14, 356, 493, 250], [78, 15, 410, 490, 238]]
 ];
+const luggageSteps = [[27, 518, 703, 1020], [791, 518, 1485, 1021]];
 const strides = [0, 1, 2, 1];
 const mix = (a, b, progress) => a + (b - a) * progress;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -220,38 +222,11 @@ function dancing({ context, center, height, floor, sprite }, time) {
   context.globalAlpha = opacity;
 }
 
-function suitcase(context, x, floor, height, color) {
-  const width = height * 0.22;
-  const bodyHeight = height * 0.36;
-  const top = floor - bodyHeight;
-  context.save();
-  context.strokeStyle = "#d9c9ad";
-  context.lineWidth = 1.25;
-  context.beginPath();
-  context.moveTo(x, top);
-  context.lineTo(x, top - height * 0.17);
-  context.lineTo(x + width * 0.32, top - height * 0.17);
-  context.stroke();
-  context.fillStyle = color;
-  context.beginPath();
-  context.roundRect(x - width / 2, top, width, bodyHeight, height * 0.035);
-  context.fill();
-  context.fillStyle = "#241820";
-  context.beginPath();
-  context.arc(x - width * 0.31, floor + 1, height * 0.027, 0, Math.PI * 2);
-  context.arc(x + width * 0.31, floor + 1, height * 0.027, 0, Math.PI * 2);
-  context.fill();
-  context.restore();
-}
-
-function luggage({ context, center, span, height, floor, walker }, _time, progress) {
+function luggage({ center, span, height, sprite }, _time, progress) {
   const covered = span * 1.47 * ease(progress);
   const pairCenter = center - span * 0.71 + covered;
-  const gap = height * 0.31;
-  walker(0, pairCenter - gap, covered);
-  walker(1, pairCenter + gap, covered);
-  suitcase(context, pairCenter - gap - height * 0.30, floor - 1, height, "#7b263e");
-  suitcase(context, pairCenter + gap - height * 0.30, floor - 1, height * 0.92, "#d49635");
+  const frame = luggageSteps[stepIndex(covered, height, luggageSteps.length)];
+  sprite("luggage", frame, pairCenter, { height: height * 1.03 });
 }
 
 // Advance the foot contacts with the distance crossed and hold the pose when the body stops.
