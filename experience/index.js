@@ -1,5 +1,5 @@
 import { mount as mountScene } from "./scene.js?v=20261129-1";
-import { mountVignettes } from "./booklet-vignettes.js?v=20261129-4";
+import { mountVignettes } from "./booklet-vignettes.js?v=20261129-5";
 
 const asset = (file) => new URL(file, import.meta.url).href;
 

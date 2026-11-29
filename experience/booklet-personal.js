@@ -219,6 +219,22 @@ function dinner({ context, center, floor, height, sprite }, time) {
 }
 
 function concert({ context, center, floor, height, sprite }, time) {
+  const pulse = (Math.sin(time * 5.4) + 1) / 2;
+  const stageTop = floor - height * 0.96;
+  const stageWidth = height * 2.55;
+  context.save();
+  context.globalAlpha *= 0.88;
+  context.strokeStyle = "#9b8795";
+  context.lineWidth = 1.2;
+  context.strokeRect(center - stageWidth / 2, stageTop, stageWidth, height * 0.82);
+  for (let section = -2; section <= 2; section++) {
+    const x = center + section * stageWidth / 4;
+    context.beginPath();
+    context.moveTo(x, stageTop);
+    context.lineTo(x, stageTop + height * 0.13);
+    context.stroke();
+  }
+
   for (const [side, color] of [[-1, "#d6a15d88"], [1, "#9b84bd84"]]) {
     const shift = Math.sin(time * 1.55 + side * 0.73) * height * 0.25;
     const x = center + side * height * 1.02;
@@ -234,7 +250,50 @@ function concert({ context, center, floor, height, sprite }, time) {
     context.closePath();
     context.fill();
   }
-  sprite("tastes", poses.concert, center);
+
+  for (const side of [-1, 1]) {
+    const speakerX = center + side * height * 1.02;
+    const speakerY = floor - height * 0.56;
+    context.fillStyle = "#17131a";
+    context.fillRect(speakerX - height * 0.17, speakerY, height * 0.34, height * 0.50);
+    context.strokeStyle = "#6e5b69";
+    for (const offset of [0.13, 0.36]) {
+      context.beginPath();
+      context.arc(speakerX, speakerY + height * offset, height * (offset === 0.13 ? 0.075 : 0.115) * (0.94 + pulse * 0.08), 0, Math.PI * 2);
+      context.stroke();
+    }
+  }
+
+  const crowdY = floor - height * 0.03;
+  for (let fan = -7; fan <= 7; fan++) {
+    const sway = Math.sin(time * 3.1 + fan * 0.88);
+    const x = center + fan * height * 0.17;
+    const headY = crowdY - height * (0.12 + (Math.abs(fan) % 3) * 0.025);
+    context.fillStyle = fan % 2 ? "#211720" : "#2c1d29";
+    context.beginPath();
+    context.arc(x, headY, height * 0.055, 0, Math.PI * 2);
+    context.fill();
+    context.fillRect(x - height * 0.065, headY + height * 0.04, height * 0.13, height * 0.18);
+    if (fan % 3 !== 0) {
+      context.strokeStyle = "#2c1d29";
+      context.lineWidth = height * 0.045;
+      context.beginPath();
+      context.moveTo(x, headY + height * 0.09);
+      context.lineTo(x + sway * height * 0.08, headY - height * 0.18);
+      context.stroke();
+    }
+  }
+  context.restore();
+
+  sprite("tastes", poses.concert, center, { lift: pulse * height * 0.015 });
+
+  context.save();
+  context.globalAlpha *= 0.65 + pulse * 0.3;
+  context.fillStyle = "#f2d49b";
+  context.font = `${Math.max(9, height * 0.15)}px serif`;
+  context.fillText("♪", center - height * 0.92, floor - height * 0.67);
+  context.fillText("♫", center + height * 0.78, floor - height * 0.75);
+  context.restore();
 }
 
 function shopping({ center, approach, sprite }, time) {

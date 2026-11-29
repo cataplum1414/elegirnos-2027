@@ -1,5 +1,5 @@
 import { interludes, interludeAtlases } from "./booklet-interludes.js";
-import { personalAtlases, personalScenes } from "./booklet-personal.js";
+import { personalAtlases, personalScenes } from "./booklet-personal.js?v=20261129-2";
 
 const atlasFiles = {
   walk: "caminata-libretto.webp",
@@ -31,7 +31,10 @@ const walk = [
   [[129, 19, 422, 497, 276], [146, 17, 348, 496, 251], [72, 18, 381, 495, 225]],
   [[128, 14, 433, 493, 284], [120, 14, 356, 493, 250], [78, 15, 410, 490, 238]]
 ];
-const luggageSteps = [[27, 518, 703, 1020], [791, 518, 1485, 1021]];
+const luggageCases = {
+  jeisson: [27, 765, 202, 1021],
+  ornella: [382, 773, 510, 1021]
+};
 const strides = [0, 1, 2, 1];
 const mix = (a, b, progress) => a + (b - a) * progress;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -222,11 +225,16 @@ function dancing({ context, center, height, floor, sprite }, time) {
   context.globalAlpha = opacity;
 }
 
-function luggage({ center, span, height, sprite }, _time, progress) {
+function luggage({ center, span, height, sprite, walker }, _time, progress) {
   const covered = span * 1.47 * ease(progress);
   const pairCenter = center - span * 0.71 + covered;
-  const frame = luggageSteps[stepIndex(covered, height, luggageSteps.length)];
-  sprite("luggage", frame, pairCenter, { height: height * 1.03 });
+  const gap = height * 0.31;
+  const jeisson = pairCenter - gap;
+  const ornella = pairCenter + gap;
+  sprite("luggage", luggageCases.jeisson, jeisson - height * 0.29, { height: height * 0.53 });
+  sprite("luggage", luggageCases.ornella, ornella - height * 0.27, { height: height * 0.50 });
+  walker(0, jeisson, covered);
+  walker(1, ornella, covered);
 }
 
 // Advance the foot contacts with the distance crossed and hold the pose when the body stops.
