@@ -18,6 +18,17 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   let openedWithGesture = false;
   let playing = false;
   let attempt = 0;
+  let transitioning = false;
+  let transitionTimer = 0;
+  const preloader = new Audio();
+  preloader.preload = "auto";
+
+  const prefetchNext = () => {
+    const nextSource = tracks[Number(selectedNumber) + 1];
+    if (!nextSource || preloader.src === nextSource) return;
+    preloader.src = nextSource;
+    preloader.load();
+  };
 
   const render = () => {
     const hasDuration = !intro && Number.isFinite(audio.duration) && audio.duration > 0;
@@ -51,7 +62,8 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
 
   const start = async () => {
     const pending = ++attempt;
-    status.textContent = "";
+    status.textContent = title ? `Preparando · ${title}` : "Preparando música…";
+    render();
     try {
       await audio.play();
     } catch {
@@ -101,6 +113,7 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     render();
     if (bookOpen && enabled && source) {
       void start();
+      prefetchNext();
       // Vigilante: si pasados unos segundos no suena nada, se prepara el reintento con un toque.
       const watched = attempt;
       setTimeout(() => {
@@ -114,7 +127,7 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     title = chapter.title;
     selectedNumber = number;
     source = tracks[selectedNumber];
-    if (!controls.hidden && !intro && bookOpen) loadSelected();
+    if (!controls.hidden && !intro && bookOpen && !transitioning) loadSelected();
   };
 
   const updateTracks = () => {
@@ -134,6 +147,8 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   };
 
   const beginIntro = () => {
+    clearTimeout(transitionTimer);
+    transitioning = false;
     rampToken++;
     audio.volume = 1;
     intro = true;
@@ -149,6 +164,8 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   };
 
   const disable = () => {
+    clearTimeout(transitionTimer);
+    transitioning = false;
     enabled = false;
     pause();
     status.textContent = "Música desactivada.";
@@ -163,7 +180,22 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   });
   audio.addEventListener("ended", () => {
     if (intro || !bookOpen || !source || !audio.ended || audio.currentSrc !== audio.src) return;
-    if (enabled && onTrackEnd?.(selectedNumber)) return;
+    if (enabled) {
+      transitioning = true;
+      const advanced = onTrackEnd?.(selectedNumber);
+      if (advanced) {
+        playing = false;
+        status.textContent = `Pasando página · ${title}`;
+        render();
+        clearTimeout(transitionTimer);
+        transitionTimer = setTimeout(() => {
+          transitioning = false;
+          loadSelected();
+        }, 320);
+        return;
+      }
+      transitioning = false;
+    }
     playing = false;
     status.textContent = `Terminó · ${title}`;
     render();
