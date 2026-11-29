@@ -6,7 +6,7 @@ const atlasFiles = {
   couple: "libreto-encuentros.webp",
   dance: "libreto-baile.webp",
   gestures: "libreto-gestos.webp",
-  luggage: "libreto-pasos-en-pareja.webp",
+  luggage: "libreto-maletas-v2.png",
   kissChase: "libreto-besos-huida-v2.png",
   ...personalAtlases,
   ...interludeAtlases
@@ -31,10 +31,10 @@ const walk = [
   [[129, 19, 422, 497, 276], [146, 17, 348, 496, 251], [72, 18, 381, 495, 225]],
   [[128, 14, 433, 493, 284], [120, 14, 356, 493, 250], [78, 15, 410, 490, 238]]
 ];
-const luggageCases = {
-  jeisson: [27, 765, 202, 1021],
-  ornella: [382, 773, 510, 1021]
-};
+const luggageSteps = [
+  [0, 0, 768, 512], [768, 0, 1536, 512],
+  [0, 512, 768, 1024], [768, 512, 1536, 1024]
+];
 const strides = [0, 1, 2, 1];
 const mix = (a, b, progress) => a + (b - a) * progress;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -225,16 +225,11 @@ function dancing({ context, center, height, floor, sprite }, time) {
   context.globalAlpha = opacity;
 }
 
-function luggage({ center, span, height, sprite, walker }, _time, progress) {
+function luggage({ center, span, height, sprite }, _time, progress) {
   const covered = span * 1.47 * ease(progress);
   const pairCenter = center - span * 0.71 + covered;
-  const gap = height * 0.31;
-  const jeisson = pairCenter - gap;
-  const ornella = pairCenter + gap;
-  sprite("luggage", luggageCases.jeisson, jeisson - height * 0.29, { height: height * 0.53 });
-  sprite("luggage", luggageCases.ornella, ornella - height * 0.27, { height: height * 0.50 });
-  walker(0, jeisson, covered);
-  walker(1, ornella, covered);
+  const frame = luggageSteps[stepIndex(covered, height, luggageSteps.length)];
+  sprite("luggage", frame, pairCenter, { height: height * 1.03 });
 }
 
 // Advance the foot contacts with the distance crossed and hold the pose when the body stops.
