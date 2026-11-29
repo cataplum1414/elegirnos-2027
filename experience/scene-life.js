@@ -114,18 +114,15 @@ export const mountLife = (screen, reducedMotion) => {
   courtLayer.append(courtArt);
   const figures = [{ u: 0.5, v: 0.985, h: 0.57, el: courtArt }];
 
-  const birds = Array.from({ length: 1 }, (_, index) => {
+  const birds = Array.from({ length: 12 }, (_, index) => {
     const el = document.createElement("div");
     el.className = "bird";
-    const image = document.createElement("img");
-    image.src = new URL("fairytale-birds-v4.png", import.meta.url).href;
-    image.alt = "";
-    image.decoding = "async";
-    el.append(image);
+    el.style.backgroundImage = `url(${new URL("fairytale-birds-v5.png", import.meta.url).href})`;
+    el.style.backgroundPosition = `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 50}%`;
     flock.append(el);
     return {
       el, x: 0, y: 0, vx: 0, vy: 0, scale: rand(0.72, 1.1), angle: rand(0, TAU), spin: rand(0.5, 0.95) * (index % 2 ? 1 : -1),
-      rx: rand(0.1, 0.2), ry: rand(0.08, 0.16), launch: index * 0.16, tx: 0, ty: 0, retarget: 0, speed: rand(0.8, 1.25), dir: 1, scatter: 0
+      rx: rand(0.1, 0.2), ry: rand(0.08, 0.16), launch: index * 0.16, tx: 0, ty: 0, retarget: 0, speed: rand(0.82, 1.28), dir: 1, scatter: 0
     };
   });
 
@@ -163,7 +160,7 @@ export const mountLife = (screen, reducedMotion) => {
       figure.el.style.top = `${point.y}px`;
       figure.el.style.width = `${Math.min(width * 0.98, figure.h * size * 1.72)}px`;
     }
-    const birdWidth = clamp(size * 0.46, 170, 430);
+    const birdWidth = clamp(size * 0.09, 42, 88);
     flock.style.setProperty("--bird", `${birdWidth}px`);
   };
   new ResizeObserver(layout).observe(screen);
@@ -233,10 +230,17 @@ export const mountLife = (screen, reducedMotion) => {
     phaseStart = performance.now();
     if (next === "gate") {
       const start = imagePoint(0.5, 0.55, 0.5, 0.5);
-      for (const bird of birds) {
-        bird.x = start.x; bird.y = start.y; bird.vx = 0; bird.vy = 0; bird.retarget = 0;
+      for (const [index, bird] of birds.entries()) {
+        const direction = -Math.PI * 0.92 + index * Math.PI * 1.84 / (birds.length - 1);
+        bird.x = start.x + (index % 3 - 1) * size * 0.012;
+        bird.y = start.y + (Math.floor(index / 3) - 1.5) * size * 0.008;
+        bird.vx = Math.cos(direction) * size * 0.13;
+        bird.vy = Math.sin(direction) * size * 0.13;
+        bird.tx = clamp(start.x + Math.cos(direction) * width * 0.64, width * 0.04, width * 0.96);
+        bird.ty = clamp(start.y + Math.sin(direction) * height * 0.46, height * 0.07, height * 0.68);
+        bird.retarget = performance.now() + 1400 + index * 45;
         // Las aves salen del interior solamente cuando las puertas ya terminaron de abrirse.
-        bird.launch = 3.15 + birds.indexOf(bird) * 0.2;
+        bird.launch = 3.15 + Math.floor(index / 3) * 0.17 + (index % 3) * 0.045;
         bird.el.style.opacity = "0";
       }
     } else if (next === "plate") {

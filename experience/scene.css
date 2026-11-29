@@ -546,11 +546,13 @@ html:has(.chase[open]) { overflow: hidden; }
   top: 0;
   left: 0;
   width: var(--bird);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-size: 400% 300%;
   opacity: 0;
   filter: drop-shadow(0 0.15rem 0.2rem #3a1a1a66);
   will-change: transform;
 }
-.bird img { display: block; width: 100%; height: auto; }
 .bird__wing { transform-origin: 50px 32px; animation: bird-flap var(--flap, 0.32s) ease-in-out infinite alternate; }
 .bird__wing--far { animation-delay: -0.07s; }
 @keyframes bird-flap { from { transform: rotate(14deg); } to { transform: rotate(-58deg); } }
