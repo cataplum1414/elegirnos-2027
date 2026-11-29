@@ -27,7 +27,7 @@ export const mountBackCover = () => {
     }
   };
 
-  const show = (index, { focus = false, push = false } = {}) => {
+  const show = (index, { focus = false, push = false, playTrack = false } = {}) => {
     const target = Math.max(0, Math.min(pages.length - 1, index));
     const changed = target !== current;
     current = target;
@@ -54,12 +54,15 @@ export const mountBackCover = () => {
       pages[current].querySelector("h3")?.focus({ preventScroll: true });
       if (book.getBoundingClientRect().top < 0) book.scrollIntoView({ block: "start", behavior: "instant" });
     }
+    if (playTrack) {
+      document.dispatchEvent(new CustomEvent("elegirnos:back-page-track", { detail: { index: current } }));
+    }
   };
 
   const go = index => event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    show(typeof index === "function" ? index() : index, { focus: true, push: true });
+    show(typeof index === "function" ? index() : index, { focus: true, push: true, playTrack: true });
   };
 
   tabs.forEach((tab, index) => tab.addEventListener("click", go(index)));
@@ -80,4 +83,8 @@ export const mountBackCover = () => {
   new MutationObserver(() => {
     if (!back.hidden) show(routeFor(location.hash));
   }).observe(back, { attributes: true, attributeFilter: ["hidden"] });
+  document.addEventListener("elegirnos:release-next-page", event => {
+    if (back.hidden) return;
+    show(event.detail?.index, { push: true, playTrack: true });
+  });
 };

@@ -1,6 +1,6 @@
 # Los muchachos se nos casan — Jeisson & Ornella
 
-Invitación de boda en español colombiano, diseñada como un estuche de CD de los años noventa. Pulsa **Estamos listos** para ver la escena animada con música. Al final aparece el sobre con sello de lacre. Al abrir el disco se pueden hojear y escuchar los ocho capítulos del cancionero, organizados en lados A y B. La contraportada es un libreto de cuatro páginas (fecha y lugar, asistencia, lo que viene y backstage) con los detalles de la boda y el sencillo de lanzamiento. La portada abre con el tema «Chapinero nos encontró».
+Invitación de boda en español colombiano, diseñada como un estuche de CD de los años noventa. Pulsa **Estamos listos** para ver la escena animada con música. Al final aparece el sobre con sello de lacre. Al abrir el disco se pueden hojear y escuchar los ocho capítulos del cancionero, organizados en lados A y B. La contraportada es un libreto de cuatro páginas (fecha y lugar, asistencia, lo que viene y backstage); cada menú activa su propio sencillo, incluido «Si te llegó el código, no cuentes el secreto» en el Backstage. La portada abre con el tema «Chapinero nos encontró».
 
 ## Enlace público
 

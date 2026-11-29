@@ -4,8 +4,8 @@ import { mountDeck } from "./deck.js?v=20261129-4";
 import { mountCountdown } from "./countdown.js?v=20261128-5";
 import { mountVipClub } from "./vip-club.js?v=20261128-d02-5";
 import { mountSingles } from "./singles.js?v=20261128-6";
-import { mountBackCover } from "./back-cover.js?v=20261128-3";
-import { mountReleasePlayer } from "./release-player.js?v=20261128-2";
+import { mountBackCover } from "./back-cover.js?v=20261129-4";
+import { mountReleasePlayer } from "./release-player.js?v=20261129-3";
 
 const invitation = document.documentElement;
 const hasMedia = invitation.hasAttribute("data-wedding-media");

@@ -73,6 +73,10 @@ export const mountReleasePlayer = ({ albumAudio } = {}) => {
   next.addEventListener("click", () => load(active + 1, { autoplay: true }));
   mute.addEventListener("click", () => { audio.muted = !audio.muted; render(); });
   select.addEventListener("change", () => load(Number(select.value), { autoplay: true }));
+  document.addEventListener("elegirnos:back-page-track", event => {
+    const index = Number(event.detail?.index);
+    if (Number.isInteger(index)) load(index, { autoplay: true });
+  });
   seek.addEventListener("input", () => {
     if (!Number.isFinite(audio.duration)) return;
     audio.currentTime = Number(seek.value) * audio.duration / 1000;
@@ -83,7 +87,9 @@ export const mountReleasePlayer = ({ albumAudio } = {}) => {
       void start();
       return;
     }
-    if (active < tracks.length - 1) load(active + 1, { autoplay: true });
+    if (active < tracks.length - 1) {
+      document.dispatchEvent(new CustomEvent("elegirnos:release-next-page", { detail: { index: active + 1 } }));
+    }
     else render();
   });
   for (const event of ["play", "pause", "timeupdate", "durationchange", "loadedmetadata", "progress", "emptied"]) {
