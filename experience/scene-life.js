@@ -1,4 +1,4 @@
-import { ceremony } from "./scene-story.js?v=20261129-1";
+import { ceremony } from "./scene-story.js?v=20261129-2";
 
 // Capa viva de la escena: pájaros, corte que recibe a los invitados, aura de Ornella,
 // brillo del anillo y chispas del sobre. Todo responde al dedo o al puntero.
@@ -108,7 +108,7 @@ export const mountLife = (screen, reducedMotion) => {
 
   const courtArt = document.createElement("img");
   courtArt.className = "chase__court-art";
-  courtArt.src = new URL("fairytale-court-v3.png", import.meta.url).href;
+  courtArt.src = new URL("fairytale-court-v4.png", import.meta.url).href;
   courtArt.alt = "";
   courtArt.decoding = "async";
   courtLayer.append(courtArt);
@@ -118,7 +118,7 @@ export const mountLife = (screen, reducedMotion) => {
     const el = document.createElement("div");
     el.className = "bird";
     const image = document.createElement("img");
-    image.src = new URL("fairytale-birds-v3.png", import.meta.url).href;
+    image.src = new URL("fairytale-birds-v4.png", import.meta.url).href;
     image.alt = "";
     image.decoding = "async";
     el.append(image);

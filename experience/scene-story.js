@@ -10,15 +10,15 @@ const keyPlan = 14.82;
 export const ceremony = {
   meet: afterKey(21.36),
   lookOut: afterKey(24.25),
-  portrait: afterKey(26.12),
-  court: afterKey(29.17),
-  proposal: afterKey(30.92),
-  ringIn: afterKey(33.67),
-  ringOut: afterKey(36.50),
-  reply: afterKey(37.40),
-  invitation: afterKey(40.60),
-  dissolve: afterKey(43.60),
-  end: afterKey(45.00)
+  court: afterKey(26.90),
+  portrait: afterKey(29.45),
+  proposal: afterKey(34.25),
+  ringIn: afterKey(37.00),
+  ringOut: afterKey(39.83),
+  reply: afterKey(40.73),
+  invitation: afterKey(43.93),
+  dissolve: afterKey(46.93),
+  end: afterKey(48.33)
 };
 
 const scenes = [

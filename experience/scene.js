@@ -1,6 +1,6 @@
-import { mountMotion } from "./scene-motion.js?v=20261129-1";
-import { mountLife } from "./scene-life.js?v=20261129-1";
-import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261129-1";
+import { mountMotion } from "./scene-motion.js?v=20261129-2";
+import { mountLife } from "./scene-life.js?v=20261129-2";
+import { ceremony, fade, sceneAt, sceneStep } from "./scene-story.js?v=20261129-2";
 import { mountEnvelope } from "./envelope.js";
 
 const asset = file => new URL(file, import.meta.url).href;
@@ -14,7 +14,7 @@ const storyRate = 0.80;
 const art = {
   premiere: asset("intro-entradas-cine.webp"),
   corridor: asset("intro-corredor-nocturno.webp"),
-  castle: asset("intro-castillo-corte-v2.png"),
+  castle: asset("intro-castillo-cuento.webp"),
   ship: asset("intro-nave.webp"),
   guardian: asset("intro-guardian.webp"),
   gate: asset("intro-puerta.webp"),
