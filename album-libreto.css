@@ -35,8 +35,9 @@
 @keyframes lb1-turn { from { transform: perspective(2200px) rotateY(-30deg); filter: brightness(0.6); } to { transform: none; filter: none; } }
 @keyframes lb1-turn-back { from { transform: perspective(2200px) rotateY(30deg); filter: brightness(0.6); } to { transform: none; filter: none; } }
 .page-turn-sheet { position: absolute; z-index: 18; inset: 0; pointer-events: none; backface-visibility: hidden; will-change: transform, filter, opacity; }
-.page-turn-sheet.is-turning-next { transform-origin: left center; animation: lb1-sheet-next 0.76s cubic-bezier(.38,.05,.18,1) both; }
-.page-turn-sheet.is-turning-back { transform-origin: right center; animation: lb1-sheet-back 0.76s cubic-bezier(.38,.05,.18,1) both; }
+.page-turn-sheet::after { position: absolute; z-index: 30; inset: 0; background: linear-gradient(90deg, transparent 0 54%, #fff8 70%, #2a101c99 91%, #090609 100%); box-shadow: inset -1rem 0 1.4rem #0007; content: ""; pointer-events: none; }
+.page-turn-sheet.is-turning-next { transform-origin: left center; animation: lb1-sheet-next 1.15s cubic-bezier(.32,.04,.16,1) both; }
+.page-turn-sheet.is-turning-back { transform-origin: right center; animation: lb1-sheet-back 1.15s cubic-bezier(.32,.04,.16,1) both; }
 @keyframes lb1-sheet-next { 0% { transform: perspective(2200px) rotateY(0); filter: brightness(1); opacity: 1; } 48% { filter: brightness(.62); } 100% { transform: perspective(2200px) rotateY(-112deg); filter: brightness(.38); opacity: 0; } }
 @keyframes lb1-sheet-back { 0% { transform: perspective(2200px) rotateY(0); filter: brightness(1); opacity: 1; } 48% { filter: brightness(.62); } 100% { transform: perspective(2200px) rotateY(112deg); filter: brightness(.38); opacity: 0; } }
 
@@ -80,6 +81,17 @@
 
 /* Móvil: una página cuadrada por capítulo, con la imagen como foto pegada */
 @media (max-width: 899px) {
+  .album-section { --pg: clamp(16.5rem, calc(100dvh - 20.5rem - env(safe-area-inset-bottom, 0px)), 94vw); }
+  .album-layout { gap: 0.35rem; padding: 0.35rem; }
+  .listening-station { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.2rem 0.45rem; padding: 0.35rem 0.5rem; }
+  .listening-station .cd-tray { width: 3.4rem; }
+  .listening-station .deck-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "actions seek" "status status"; column-gap: 0.35rem; row-gap: 0; align-items: center; }
+  .listening-station .deck-actions { grid-area: actions; }
+  .listening-station .deck-controls input { grid-area: seek; height: 1rem; margin: 0; }
+  .listening-station .deck-status { grid-area: status; margin-top: 0.1rem; font-size: 0.78rem; }
+  .listening-station .tracklist summary { min-height: 2.2rem; padding-block: 0.15rem; }
+  .album-reader { padding-top: min(var(--edge-walk-height), 5.6rem); }
+  .chapter-controls { margin-top: 0.35rem; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .chapter-card { grid-template-columns: calc(var(--u) * 38) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: calc(var(--u) * 4); row-gap: calc(var(--u) * 1); align-content: start; padding: calc(var(--u) * 7) calc(var(--u) * 7) calc(var(--u) * 8); overflow: hidden; background: var(--grain), linear-gradient(90deg, #0004 0, transparent 9%), var(--ch); background-blend-mode: multiply, normal, normal; position: relative; }
   .chapter-story { display: contents; }
   .chapter-story::before, .chapter-story::after { content: none; }

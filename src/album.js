@@ -153,7 +153,7 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
         const direction = backwards ? 1 : -1;
         const started = performance.now();
         const timer = setInterval(() => {
-          const progress = Math.min(1, (performance.now() - started) / 670);
+          const progress = Math.min(1, (performance.now() - started) / 1040);
           const eased = 1 - Math.pow(1 - progress, 3);
           sheet.style.transform = `perspective(2200px) rotateY(${direction * 112 * eased}deg)`;
           sheet.style.filter = `brightness(${1 - eased * 0.62})`;
@@ -212,7 +212,6 @@ export const mountAlbum = ({ onChapter, onOpen }) => {
     if (requestedIndex > furthestIndex + 1) return;
     activate(requestedIndex, { updateHash: true });
     cards[activeIndex].querySelector("h3").focus({ preventScroll: true });
-    status.scrollIntoView({ block: "nearest" });
   };
 
   index.addEventListener("click", navigateFromLink);
