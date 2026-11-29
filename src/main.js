@@ -1,6 +1,6 @@
 import { mountAlbum } from "./album.js?v=20261129-5";
 import { mountReadingProgress } from "./progress.js";
-import { mountDeck } from "./deck.js?v=20261129-4";
+import { mountDeck } from "./deck.js?v=20261129-5";
 import { mountCountdown } from "./countdown.js?v=20261128-5";
 import { mountVipClub } from "./vip-club.js?v=20261128-d02-5";
 import { mountSingles } from "./singles.js?v=20261128-6";

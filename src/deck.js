@@ -18,6 +18,7 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
   let openedWithGesture = false;
   let playing = false;
   let attempt = 0;
+  let albumStarted = false;
   let transitioning = false;
   let transitionTimer = 0;
   const preloader = new Audio();
@@ -104,7 +105,8 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     rampToken++;
     pause();
     if (token !== loadToken) return;
-    if (bookOpen && enabled && source) audio.volume = 0;
+    const fadeIn = albumStarted;
+    if (bookOpen && enabled && source) audio.volume = fadeIn ? 0 : 1;
     else { rampToken++; audio.volume = 1; }
     if (bookOpen && source) audio.src = source;
     else audio.removeAttribute("src");
@@ -112,6 +114,7 @@ export const mountDeck = (tracks = {}, audio = new Audio(), onTrackEnd) => {
     status.textContent = source ? title : "Esta pista está disponible mediante el enlace a Spotify.";
     render();
     if (bookOpen && enabled && source) {
+      albumStarted = true;
       void start();
       prefetchNext();
       // Vigilante: si pasados unos segundos no suena nada, se prepara el reintento con un toque.
