@@ -74,7 +74,7 @@ function note(context, x, y, size, opacity) {
 }
 
 function umbrella({ context, center, height, floor, sprite }, time, progress) {
-  const x = center + height * mix(-0.18, 0.18, progress);
+  const x = center;
   context.save();
   context.strokeStyle = "#c0c5cc92";
   context.lineWidth = 1.15;

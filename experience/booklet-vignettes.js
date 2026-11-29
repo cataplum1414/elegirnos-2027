@@ -6,7 +6,6 @@ const atlasFiles = {
   couple: "libreto-encuentros.webp",
   dance: "libreto-baile.webp",
   gestures: "libreto-gestos.webp",
-  pairedSteps: "libreto-pasos-en-pareja.webp",
   ...personalAtlases,
   ...interludeAtlases
 };
@@ -22,8 +21,6 @@ const planePoses = [
   [[120, 520, 345, 1013, 233], [463, 556, 668, 1014, 539]],
   [[844, 519, 1133, 1013, 972], [1178, 559, 1439, 1014, 1301]]
 ];
-const linkedSteps = [[110, 6, 652, 501], [882, 6, 1423, 501]];
-const luggageSteps = [[27, 518, 703, 1020], [791, 518, 1485, 1021]];
 const walk = [
   [[129, 19, 422, 497, 276], [146, 17, 348, 496, 251], [72, 18, 381, 495, 225]],
   [[128, 14, 433, 493, 284], [120, 14, 356, 493, 250], [78, 15, 410, 490, 238]]
@@ -265,7 +262,7 @@ function plane({ context, center, span, height, floor, sprite }, time) {
   context.globalAlpha = opacity;
 }
 
-function hands({ center, span, height, approach, sprite }, time) {
+function hands({ center, span, height, approach, walker }, time) {
   const reach = ease(time / 0.94);
   if (reach < 1) {
     approach(center, 0.76, 0.31, reach);
@@ -273,7 +270,10 @@ function hands({ center, span, height, approach, sprite }, time) {
   }
   const travel = Math.max(0, time - 1.1);
   const covered = span * 0.56 * ease(travel / 3.6);
-  sprite("pairedSteps", linkedSteps[stepIndex(covered, height, linkedSteps.length)], center + covered);
+  const pairCenter = center + covered;
+  const gap = height * 0.18;
+  walker(0, pairCenter - gap, covered);
+  walker(1, pairCenter + gap, covered);
 }
 
 function dancing({ context, center, height, floor, sprite }, time) {
@@ -291,9 +291,38 @@ function dancing({ context, center, height, floor, sprite }, time) {
   context.globalAlpha = opacity;
 }
 
-function luggage({ center, span, height, sprite }, _time, progress) {
+function suitcase(context, x, floor, height, color) {
+  const width = height * 0.22;
+  const bodyHeight = height * 0.36;
+  const top = floor - bodyHeight;
+  context.save();
+  context.strokeStyle = "#d9c9ad";
+  context.lineWidth = 1.25;
+  context.beginPath();
+  context.moveTo(x, top);
+  context.lineTo(x, top - height * 0.17);
+  context.lineTo(x + width * 0.32, top - height * 0.17);
+  context.stroke();
+  context.fillStyle = color;
+  context.beginPath();
+  context.roundRect(x - width / 2, top, width, bodyHeight, height * 0.035);
+  context.fill();
+  context.fillStyle = "#241820";
+  context.beginPath();
+  context.arc(x - width * 0.31, floor + 1, height * 0.027, 0, Math.PI * 2);
+  context.arc(x + width * 0.31, floor + 1, height * 0.027, 0, Math.PI * 2);
+  context.fill();
+  context.restore();
+}
+
+function luggage({ context, center, span, height, floor, walker }, _time, progress) {
   const covered = span * 1.47 * ease(progress);
-  sprite("pairedSteps", luggageSteps[stepIndex(covered, height, luggageSteps.length)], center - span * 0.71 + covered);
+  const pairCenter = center - span * 0.71 + covered;
+  const gap = height * 0.31;
+  walker(0, pairCenter - gap, covered);
+  walker(1, pairCenter + gap, covered);
+  suitcase(context, pairCenter - gap - height * 0.30, floor - 1, height, "#7b263e");
+  suitcase(context, pairCenter + gap - height * 0.30, floor - 1, height * 0.92, "#d49635");
 }
 
 // Advance the foot contacts with the distance crossed and hold the pose when the body stops.
