@@ -48,7 +48,12 @@ const scenes = [
   { activity: "baile", seconds: 5, draw: dancing },
   { activity: "maletas", seconds: 4.5, draw: luggage }
 ];
-const sequence = scenes.map((scene, index) => [scene, ...interludes[index]]);
+const kissRunScene = { activity: "besos-y-huida", seconds: 6.4, draw: kissesAndEscape };
+const sequence = scenes.map((scene, index) => [
+  scene,
+  ...interludes[index],
+  ...(index === 0 ? [kissRunScene] : [])
+]);
 const actionPace = 0.84;
 const poseHold = 0.48;
 const storySeconds = sequence.flat().reduce((total, scene) => total + scene.seconds * actionPace + poseHold, 0);
@@ -83,6 +88,119 @@ function greeting({ center, height, face, approach }, time) {
     return;
   }
   face(center, height * 0.33, wave(time * 1.2) * 0.025 * (1 - ease((time - 2.2) / 0.9)));
+}
+
+function heart(context, x, y, size, opacity, angle = 0) {
+  context.save();
+  context.globalAlpha *= opacity;
+  context.translate(x, y);
+  context.rotate(angle);
+  context.scale(size, size);
+  context.fillStyle = "#ef7e98";
+  context.beginPath();
+  context.moveTo(0, 0.30);
+  context.bezierCurveTo(-0.62, -0.13, -0.52, -0.72, 0, -0.39);
+  context.bezierCurveTo(0.52, -0.72, 0.62, -0.13, 0, 0.30);
+  context.fill();
+  context.restore();
+}
+
+function kissMark(context, x, y, size, opacity, angle) {
+  context.save();
+  context.globalAlpha *= opacity;
+  context.translate(x, y);
+  context.rotate(angle);
+  context.fillStyle = "#d75f7f";
+  context.beginPath();
+  context.ellipse(-size * 0.22, 0, size * 0.34, size * 0.17, -0.18, 0, Math.PI * 2);
+  context.ellipse(size * 0.22, 0, size * 0.34, size * 0.17, 0.18, 0, Math.PI * 2);
+  context.fill();
+  context.restore();
+}
+
+function kissesAndEscape({ context, center, span, height, floor, approach, face, walker }, time) {
+  if (time < 0.82) {
+    approach(center, 0.74, 0.20, ease(time / 0.82));
+    return;
+  }
+
+  if (time < 3.75) {
+    const kissTime = time - 0.82;
+    const kissPulse = Math.max(0, Math.sin(kissTime * Math.PI * 3.1));
+    const shy = ease((time - 2.45) / 0.78);
+    face(center, height * mix(0.20, 0.27, shy), -0.045 - kissPulse * 0.035);
+
+    context.save();
+    context.globalAlpha *= 0.34 + shy * 0.54;
+    context.fillStyle = "#e88795";
+    context.beginPath();
+    context.ellipse(center - height * 0.35, floor - height * 0.75, height * 0.082, height * 0.040, -0.12, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+
+    for (let mark = 0; mark < 4; mark++) {
+      const appear = clamp((kissTime - mark * 0.38) / 0.24);
+      const float = clamp((kissTime - mark * 0.38) / 1.25);
+      kissMark(context,
+        center - height * (0.34 - mark * 0.028),
+        floor - height * (0.78 + mark * 0.055 + float * 0.05),
+        height * 0.13,
+        appear * (1 - float * 0.45),
+        -0.24 + mark * 0.17);
+    }
+
+    for (let index = 0; index < 7; index++) {
+      const life = (kissTime * 0.58 + index * 0.173) % 1;
+      const side = index % 2 ? 1 : -1;
+      heart(context,
+        center + height * (0.03 + side * (0.12 + index * 0.018) * life),
+        floor - height * (0.70 + life * 0.34),
+        height * (0.055 + index * 0.003),
+        Math.sin(life * Math.PI) * (0.42 + kissPulse * 0.58),
+        side * (0.12 + life * 0.22));
+    }
+    return;
+  }
+
+  const escape = ease((time - 3.75) / 2.65);
+  const chase = ease((time - 4.22) / 2.18);
+  const jeissonCovered = span * 1.24 * escape;
+  const ornellaCovered = span * 1.03 * chase;
+  const jeissonX = center - height * 0.08 + jeissonCovered;
+  walker(0, jeissonX, jeissonCovered);
+  walker(1, center - height * 0.34 + ornellaCovered, ornellaCovered);
+
+  context.save();
+  context.globalAlpha *= 0.82;
+  context.strokeStyle = "#e87587";
+  context.lineWidth = 1.5;
+  const cheekY = floor - height * 0.72;
+  for (const offset of [0.045, 0.082]) {
+    context.beginPath();
+    context.moveTo(jeissonX + height * offset, cheekY);
+    context.lineTo(jeissonX + height * (offset + 0.027), cheekY - height * 0.018);
+    context.stroke();
+  }
+  context.fillStyle = "#b9dbe7";
+  context.beginPath();
+  context.ellipse(jeissonX + height * 0.19, floor - height * 0.83, height * 0.025, height * 0.052, -0.35, 0, Math.PI * 2);
+  context.fill();
+  context.restore();
+
+  const panic = 1 - ease((time - 4.55) / 0.52);
+  context.save();
+  context.globalAlpha *= panic;
+  context.strokeStyle = "#f4d8c0";
+  context.lineWidth = 1.25;
+  for (let line = 0; line < 3; line++) {
+    const x = center + height * (0.24 + line * 0.09);
+    const y = floor - height * (0.82 + line * 0.055);
+    context.beginPath();
+    context.moveTo(x, y);
+    context.lineTo(x + height * 0.08, y - height * 0.10);
+    context.stroke();
+  }
+  context.restore();
 }
 
 function star({ context, center, height, floor, sprite }, time) {
