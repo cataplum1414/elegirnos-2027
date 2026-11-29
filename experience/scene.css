@@ -509,6 +509,48 @@ html:has(.chase[open]) { overflow: hidden; }
 .chase__court-art.is-cheer { animation: court-art-in 1ms both, court-art-cheer 650ms ease-out 2; }
 @keyframes court-art-in { from { opacity: 0; transform: translateY(8%) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes court-art-cheer { 45% { transform: translateY(-2%) scale(1.015); filter: drop-shadow(0 0.6rem 0.8rem #ffe39a66); } }
+.court-member {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -100%;
+  opacity: 0;
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  filter: drop-shadow(0 0.35rem 0.4rem #1b0a0a66);
+}
+[data-court] .court-member {
+  animation: court-member-in 780ms cubic-bezier(.18,.8,.28,1.12) calc(var(--i) * 95ms) both,
+    court-member-celebrate 1.8s ease-in-out calc(800ms + var(--i) * -130ms) infinite alternate;
+}
+.court-member.is-cheer { animation: court-member-in 1ms both, court-member-cheer 520ms ease-out 2; }
+@keyframes court-member-in {
+  from { opacity: 0; transform: translateY(22%) scale(.82); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes court-member-celebrate {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-3%) rotate(1.2deg); }
+}
+@keyframes court-member-cheer { 45% { transform: translateY(-9%) scale(1.04); } }
+.court-petal {
+  position: absolute;
+  z-index: 3;
+  left: var(--x);
+  top: 86%;
+  width: clamp(4px, 1.2vw, 8px);
+  aspect-ratio: 1.65;
+  border-radius: 90% 15% 85% 20%;
+  background: var(--petal);
+  opacity: 0;
+  filter: drop-shadow(0 1px 1px #48101f55);
+}
+[data-court] .court-petal { animation: court-petal-flight var(--duration) ease-in-out var(--delay) infinite; }
+@keyframes court-petal-flight {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.6); }
+  12% { opacity: .95; }
+  48% { opacity: 1; transform: translate(var(--drift), -38vh) rotate(260deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--drift), 5vh) rotate(620deg) scale(.72); }
+}
 .chase__figure {
   position: absolute;
   aspect-ratio: 1 / 2;

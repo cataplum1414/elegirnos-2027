@@ -72,7 +72,7 @@ export const mountMotion = (screen, reducedMotion) => {
     screen.style.setProperty("--jei-rise", String(still ? 0 : 0.07 * jump));
     screen.toggleAttribute("data-caught", caught);
     // La corte entra cuando la puerta ya terminó de abrirse, no antes ni apenas durante la propuesta.
-    screen.toggleAttribute("data-court", elapsed >= ceremony.court);
+    screen.toggleAttribute("data-court", elapsed >= ceremony.lookOut);
     screen.toggleAttribute("data-dust", !still && ((brake > 0.18 && seconds < 14.7) || (gag?.action === "skid" && reaction > 0.25)));
     screen.toggleAttribute("data-ring", elapsed >= ceremony.ringIn && elapsed < ceremony.ringOut);
     if (gag) screen.dataset.gag = gag.action;

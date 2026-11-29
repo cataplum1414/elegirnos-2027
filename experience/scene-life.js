@@ -106,13 +106,35 @@ export const mountLife = (screen, reducedMotion) => {
   const ringImage = screen.querySelector(".chase__ring-cut img");
   const narrow = matchMedia("(max-width: 620px)");
 
-  const courtArt = document.createElement("img");
-  courtArt.className = "chase__court-art";
-  courtArt.src = new URL("fairytale-court-v4.png", import.meta.url).href;
-  courtArt.alt = "";
-  courtArt.decoding = "async";
-  courtLayer.append(courtArt);
-  const figures = [{ u: 0.5, v: 0.985, h: 0.57, el: courtArt }];
+  const courtPositions = [
+    { u: 0.05, v: 0.94, h: 0.18 }, { u: 0.16, v: 0.91, h: 0.17 },
+    { u: 0.27, v: 0.87, h: 0.15 }, { u: 0.37, v: 0.83, h: 0.14 },
+    { u: 0.63, v: 0.83, h: 0.14 }, { u: 0.73, v: 0.87, h: 0.15 },
+    { u: 0.84, v: 0.91, h: 0.17 }, { u: 0.95, v: 0.94, h: 0.18 }
+  ];
+  const courtAtlas = new URL("fairytale-court-v5.png", import.meta.url).href;
+  const figures = courtPositions.map((figure, index) => {
+    const el = document.createElement("div");
+    el.className = "court-member";
+    el.style.backgroundImage = `url(${courtAtlas})`;
+    el.style.backgroundPosition = `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 100}%`;
+    el.style.setProperty("--i", index);
+    courtLayer.append(el);
+    return { ...figure, el };
+  });
+  for (let index = 0; index < 30; index++) {
+    const petal = document.createElement("i");
+    petal.className = "court-petal";
+    const leftSide = index % 2 === 0;
+    const origin = leftSide ? rand(0.08, 0.36) : rand(0.64, 0.92);
+    const drift = rand(0.08, 0.26) * (leftSide ? 1 : -1);
+    petal.style.setProperty("--x", `${origin * 100}%`);
+    petal.style.setProperty("--drift", `${drift * 100}vw`);
+    petal.style.setProperty("--delay", `${rand(0.05, 2.8).toFixed(2)}s`);
+    petal.style.setProperty("--duration", `${rand(3.2, 5.4).toFixed(2)}s`);
+    petal.style.setProperty("--petal", pick(["#a9143d", "#d84f71", "#f2a1ae", "#f5d2b6", "#8d1637"]));
+    courtLayer.append(petal);
+  }
 
   const birds = Array.from({ length: 12 }, (_, index) => {
     const el = document.createElement("div");
